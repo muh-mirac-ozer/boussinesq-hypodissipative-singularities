@@ -1,0 +1,14 @@
+experiment,description,metric,value,residual_inf,certification
+exp01,"2D Euler flagship (80x56, p=6)",c_l_euler,2.9205613258144862,3.33e-13,locked <1e-12
+exp02,2D Regime I fold maximum (80x56),alpha_max_reg1,0.17214458163647833,3.97e-13,locked <1e-12
+exp02,2D Stokes-Boussinesq tau=1 (80x56),alpha_sb,0.17213896005295756,3.71e-13,locked <1e-12
+exp03,"2D Regime II-A insulated (Pr=1, 64x48, fixed Lr=20)",alpha_k1p5_pr1,0.11824700523618813,8.08e-13,subcritical
+exp04a,2D Arb bistable gap,delta_alpha_bistable,5.62158352077069e-06,5.89e-13,50-digit Arb
+exp04b,2D Direct two-inverse Euler (96x68),kappa_twoinv_euler_96x68,0.0021754800160755723,9.66e-13,<1
+exp04b,2D Direct two-inverse Viscous (96x68),kappa_twoinv_visc_96x68,0.0013285943503219418,9.66e-13,<1
+exp04b,2D Direct two-inverse SB (96x68),kappa_twoinv_sb_96x68,0.0552794224532503,9.66e-13,<1
+exp06,3D free-space classical roots (48 tries),n_nontrivial_roots_found,0,3.03e-13,0/48
+exp07,3D cylindrical homotopy eps=0..0.025,dalpha_eul_deps0,-0.43267466923872167,8.96e-13,locked <1e-12
+exp08,2D bistable separatrix dt/2 rel. error (48x32),dt_half_U_rel_inf,9.162038894839191e-08,1.85e-13,"SDIRK2 + IMEX ARS(2,2,2)"
+exp09,"2D adaptive-Lr Pr=1 rebound (64x48, k=10)",pr1_rebound_64x48,5.479549402021e-05,4.95e-13,43x drop vs 48x32
+exp09,"2D adaptive-Lr nu=0 endpoint (64x48, k=10)",nu0_alpha_k10_64x48,0.08399576527068886,5.44e-13,"monotonic, 1.29% spread"

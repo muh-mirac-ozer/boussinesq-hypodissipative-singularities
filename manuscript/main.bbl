@@ -1,0 +1,362 @@
+\begin{thebibliography}{10}
+
+\bibitem{AcetoNovati2017}
+Lidia Aceto and Paolo Novati.
+\newblock {Rational Approximation to the Fractional Laplacian Operator in
+  Reaction-Diffusion Problems}.
+\newblock {\em SIAM Journal on Scientific Computing}, 39(1):A214--A228, 2017.
+
+\bibitem{ArioliKoch2010}
+Gianni Arioli and Hans Koch.
+\newblock {Computer-Assisted Methods for the Study of Stationary Solutions in
+  Dissipative Systems, Applied to the Kuramoto--Sivashinski Equation}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 197(3):1033--1051,
+  2010.
+
+\bibitem{AscherRuuthSpiteri1997}
+Uri~M. Ascher, Steven~J. Ruuth, and Raymond~J. Spiteri.
+\newblock {Implicit-explicit Runge-Kutta methods for time-dependent partial
+  differential equations}.
+\newblock {\em Applied Numerical Mathematics}, 25(2-3):151--167, 1997.
+
+\bibitem{Balakrishnan1960}
+A.~Balakrishnan.
+\newblock {Fractional powers of closed operators and the semigroups generated
+  by them}.
+\newblock {\em Pacific Journal of Mathematics}, 10(2):419--437, 1960.
+
+\bibitem{BonitoPasciak2015}
+Andrea Bonito and Joseph Pasciak.
+\newblock {Numerical approximation of fractional powers of elliptic operators}.
+\newblock {\em Mathematics of Computation}, 84(295):2083--2110, 2015.
+
+\bibitem{Boyd1987ExpMap}
+John~P. Boyd.
+\newblock {Spectral methods using rational basis functions on an infinite
+  interval}.
+\newblock {\em Journal of Computational Physics}, 69(1):112--142, 1987.
+
+\bibitem{BoydYu2011JCP}
+John~P. Boyd and Fu~Yu.
+\newblock {Comparing seven spectral methods for interpolation and for solving
+  the Poisson equation in a disk: Zernike polynomials, Logan--Shepp ridge
+  polynomials, Chebyshev--Fourier Series, cylindrical Robert functions,
+  Bessel--Fourier expansions, square-to-disk conformal mapping and radial basis
+  functions}.
+\newblock {\em Journal of Computational Physics}, 230(4):1408--1438, 2011.
+
+\bibitem{Boyd1989}
+John~Philip Boyd.
+\newblock {\em {Chebyshev \& Fourier Spectral Methods}}.
+\newblock Lecture Notes in Engineering. Springer Berlin Heidelberg, 1989.
+
+\bibitem{CaffarelliKohnNirenberg1982}
+L.~Caffarelli, R.~Kohn, and L.~Nirenberg.
+\newblock {Partial regularity of suitable weak solutions of the navier-stokes
+  equations}.
+\newblock {\em Communications on Pure and Applied Mathematics}, 35(6):771--831,
+  1982.
+
+\bibitem{CaffarelliSilvestre2007}
+Luis Caffarelli and Luis Silvestre.
+\newblock {An Extension Problem Related to the Fractional Laplacian}.
+\newblock {\em Communications in Partial Differential Equations},
+  32(8):1245--1260, 2007.
+
+\bibitem{Canuto2006}
+Claudio Canuto, M.~Youssuff Hussaini, Alfio Quarteroni, and Thomas~A. Zang.
+\newblock {\em {Spectral Methods}}.
+\newblock Scientific Computation. Springer Berlin Heidelberg, 2006.
+
+\bibitem{CastroCordoba2010}
+A.~Castro and D.~C{\'o}rdoba.
+\newblock {Infinite energy solutions of the surface quasi-geostrophic
+  equation}.
+\newblock {\em Advances in Mathematics}, 225(4):1820--1829, 2010.
+
+\bibitem{ChenHou2021CMP}
+Jiajie Chen and Thomas~Y. Hou.
+\newblock {Finite Time Blowup of 2D Boussinesq and 3D Euler Equations with
+  $C^{1,\alpha}$ Velocity and Boundary}.
+\newblock {\em Communications in Mathematical Physics}, 383(3):1559--1667,
+  2021.
+
+\bibitem{ChenHou2022PartI}
+Jiajie Chen and Thomas~Y. Hou.
+\newblock {Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
+  equations with smooth data I: Analysis}.
+\newblock {\em arXiv preprint arXiv:2210.07191}, 2022.
+
+\bibitem{ChenHou2023PartII}
+Jiajie Chen and Thomas~Y. Hou.
+\newblock {Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
+  equations with smooth data II: Rigorous Numerics}.
+\newblock {\em arXiv preprint arXiv:2305.05660}, 2023.
+
+\bibitem{ColomboDeLellisDeRosa2018}
+Maria Colombo, Camillo De~Lellis, and Luigi De~Rosa.
+\newblock {Ill-Posedness of Leray Solutions for the Hypodissipative
+  Navier--Stokes Equations}.
+\newblock {\em Communications in Mathematical Physics}, 362(2):659--688, 2018.
+
+\bibitem{ConstantinIgnatovaVicol2026EulerLength}
+Peter Constantin, Mihaela Ignatova, and Vlad Vicol.
+\newblock {Regularity for axisymmetric Navier-Stokes with an Euler length}.
+\newblock {\em arXiv preprint arXiv:2609.20762}, 2026.
+
+\bibitem{ConstantinIgnatovaVicol2026AnalyticForcing}
+Peter Constantin, Mihaela Ignatova, and Vlad Vicol.
+\newblock {Regularity of asymptotically axisymmetric solutions to the 3D
+  Navier-Stokes equations with analytic forcing}.
+\newblock {\em arXiv preprint arXiv:2609.20803}, 2026.
+
+\bibitem{ConstantinIgnatovaVicol2026Euler}
+Peter Constantin, Mihaela Ignatova, and Vlad Vicol.
+\newblock {On putative self-similarity for incompressible 3D Euler}.
+\newblock {\em Courant Journal of Pure and Applied Mathematics}, 1(1):1--24,
+  2027.
+
+\bibitem{DayLessardMischaikow2007}
+Sarah Day, Jean-Philippe Lessard, and Konstantin Mischaikow.
+\newblock {Validated Continuation for Equilibria of PDEs}.
+\newblock {\em SIAM Journal on Numerical Analysis}, 45(4):1398--1424, 2007.
+
+\bibitem{DoedelKellerKernevez1991}
+EUSEBIUS DOEDEL, HERBERT~B. KELLER, and JEAN~PIERRE KERNEVEZ.
+\newblock {NUMERICAL ANALYSIS AND CONTROL OF BIFURCATION PROBLEMS (I):
+  BIFURCATION IN FINITE DIMENSIONS}.
+\newblock {\em International Journal of Bifurcation and Chaos},
+  01(03):493--520, 1991.
+
+\bibitem{Elgindi2021}
+Tarek~M. Elgindi.
+\newblock {Finite-time singularity formation for $C^{1,\alpha}$ solutions to
+  the incompressible Euler equations on $\mathbb{R}^3$}.
+\newblock {\em Annals of Mathematics}, 194(3):647--727, 2021.
+
+\bibitem{FarrellBirkissonFunke2015}
+P.~E. Farrell, {\'A}.~Birkisson, and S.~W. Funke.
+\newblock {Deflation Techniques for Finding Distinct Solutions of Nonlinear
+  Partial Differential Equations}.
+\newblock {\em SIAM Journal on Scientific Computing}, 37(4):A2026--A2045, 2015.
+
+\bibitem{Fornberg1996}
+Bengt Fornberg.
+\newblock {\em {A Practical Guide to Pseudospectral Methods}}.
+\newblock Cambridge University Press, 1996.
+
+\bibitem{GomezSerrano2019}
+Javier G{\'o}mez-Serrano.
+\newblock {Computer-assisted proofs in PDE: a survey}.
+\newblock {\em SeMA Journal}, 76(3):459--484, 2019.
+
+\bibitem{GuiBabuska1986}
+W.~Gui and I.~Babu{\v{s}}ka.
+\newblock {The $h$, $p$ and $h$-$p$ versions of the finite element method in 1
+  dimension}.
+\newblock {\em Numerische Mathematik}, 49(6):613--657, 1986.
+
+\bibitem{Harizanov2018}
+S.~Harizanov, R.~Lazarov, S.~Margenov, P.~Marinov, and Y.~Vutov.
+\newblock {Optimal solvers for linear systems with fractional powers of sparse
+  SPD matrices}.
+\newblock {\em Numerical Linear Algebra with Applications}, 25(5):e2167, 2018.
+
+\bibitem{Heinrichs1989}
+Wilhelm Heinrichs.
+\newblock {Improved Condition Number for Spectral Methods}.
+\newblock {\em Mathematics of Computation}, 53(187):103, 1989.
+
+\bibitem{Hofreither2020}
+Clemens Hofreither.
+\newblock {A unified view of some numerical methods for fractional diffusion}.
+\newblock {\em Computers \& Mathematics with Applications}, 80(2):332--350,
+  2020.
+
+\bibitem{Hou2023FoCM}
+Thomas~Y. Hou.
+\newblock {Potentially Singular Behavior of the 3D Navier--Stokes Equations}.
+\newblock {\em Foundations of Computational Mathematics}, 23(6):2251--2299,
+  2023.
+
+\bibitem{HouLi2008}
+Thomas~Y. Hou and Congming Li.
+\newblock {Dynamic stability of the three-dimensional axisymmetric
+  Navier-Stokes equations with swirl}.
+\newblock {\em Communications on Pure and Applied Mathematics}, 61(5):661--697,
+  2008.
+
+\bibitem{HuangSloan1994JCP}
+Weizhang Huang and David~M. Sloan.
+\newblock {The Pseudospectral Method for Solving Differential Eigenvalue
+  Problems}.
+\newblock {\em Journal of Computational Physics}, 111(2):399--409, 1994.
+
+\bibitem{Johansson2017}
+Fredrik Johansson.
+\newblock {Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval
+  Arithmetic}.
+\newblock {\em IEEE Transactions on Computers}, 66(8):1281--1292, 2017.
+
+\bibitem{KatzPavlovic2002}
+N.H. Katz and N.~Pavlovi{\'c}.
+\newblock {A cheap Caffarelli--Kohn--Nirenberg inequality for the
+  Navier--Stokes equation with hyper-dissipation}.
+\newblock {\em Geometric And Functional Analysis}, 12(2):355--379, 2002.
+
+\bibitem{KennedyCarpenter2003}
+Christopher~A. Kennedy and Mark~H. Carpenter.
+\newblock {Additive Runge--Kutta schemes for convection--diffusion--reaction
+  equations}.
+\newblock {\em Applied Numerical Mathematics}, 44(1-2):139--181, 2003.
+
+\bibitem{KiselevSverak2014}
+Alexander Kiselev and Vladimir {\v{S}}ver{\'a}k.
+\newblock {Small scale creation for solutions of the incompressible
+  two-dimensional Euler equation}.
+\newblock {\em Annals of Mathematics}, pages 1205--1220, 2014.
+
+\bibitem{KnollKeyes2004}
+D.A. Knoll and D.E. Keyes.
+\newblock {Jacobian-free Newton--Krylov methods: a survey of approaches and
+  applications}.
+\newblock {\em Journal of Computational Physics}, 193(2):357--397, 2004.
+
+\bibitem{KosloffTalEzer1993}
+Dan Kosloff and Hillel Tal-Ezer.
+\newblock {A Modified Chebyshev Pseudospectral Method with an $O(N^{-1})$ Time
+  Step Restriction}.
+\newblock {\em Journal of Computational Physics}, 104(2):457--469, 1993.
+
+\bibitem{Kwasnicki2017}
+Mateusz Kwa{\'s}nicki.
+\newblock {Ten Equivalent Definitions of the Fractional Laplace Operator}.
+\newblock {\em Fractional Calculus and Applied Analysis}, 20(1):7--51, 2017.
+
+\bibitem{Leray1934}
+Jean Leray.
+\newblock {Sur le mouvement d'un liquide visqueux emplissant l'espace}.
+\newblock {\em Acta Mathematica}, 63(0):193--248, 1934.
+
+\bibitem{vandenBergLessard2015}
+Jean-Philippe Lessard and Jan~Bouwe van~den Berg.
+\newblock {Rigorous Numerics in Dynamics}.
+\newblock {\em Notices of the American Mathematical Society}, 62(09):1057,
+  2015.
+
+\bibitem{Lischke2020JCP}
+Anna Lischke, Guofei Pang, Mamikon Gulian, Fangying Song, Christian Glusa,
+  Xiaoning Zheng, Zhiping Mao, Wei Cai, Mark~M. Meerschaert, Mark Ainsworth,
+  and George~Em Karniadakis.
+\newblock {What is the fractional Laplacian? A comparative review with new
+  results}.
+\newblock {\em Journal of Computational Physics}, 404:109009, 2020.
+
+\bibitem{LuoHou2014}
+Guo Luo and Thomas~Y. Hou.
+\newblock {Potentially singular solutions of the 3D axisymmetric Euler
+  equations}.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  111(36):12968--12973, 2014.
+
+\bibitem{LuoHou2014MMS}
+Guo Luo and Thomas~Y. Hou.
+\newblock {Toward the Finite-Time Blowup of the 3D Axisymmetric Euler
+  Equations: A Numerical Investigation}.
+\newblock {\em Multiscale Modeling \& Simulation}, 12(4):1722--1776, 2014.
+
+\bibitem{MartinsSturdzaAlonso2003}
+Joaquim R. R.~A. Martins, Peter Sturdza, and Juan~J. Alonso.
+\newblock {The complex-step derivative approximation}.
+\newblock {\em ACM Transactions on Mathematical Software}, 29(3):245--262,
+  2003.
+
+\bibitem{MatsushimaMarcus1995JCP}
+T.~Matsushima and P.S. Marcus.
+\newblock {A Spectral Method for Polar Coordinates}.
+\newblock {\em Journal of Computational Physics}, 120(2):365--374, 1995.
+
+\bibitem{deMouraUllrich2021}
+Leonardo~de Moura and Sebastian Ullrich.
+\newblock {The Lean 4 Theorem Prover and Programming Language}.
+\newblock In {\em Lecture Notes in Computer Science}, pages 625--635. Springer
+  International Publishing, 2021.
+
+\bibitem{NakaoPlumWatanabe2019}
+Mitsuhiro~T. Nakao, Michael Plum, and Yoshitaka Watanabe.
+\newblock {\em {Numerical Verification Methods and Computer-Assisted Proofs for
+  Partial Differential Equations}}.
+\newblock Springer Series in Computational Mathematics. Springer Singapore,
+  2019.
+
+\bibitem{NecasRuzickaSverak1996}
+J.~Ne{\v{c}}as, M.~R{\r{u}}{\v{z}}i{\v{c}}ka, and V.~{\v{S}}ver{\'a}k.
+\newblock {On Leray's self-similar solutions of the Navier-Stokes equations}.
+\newblock {\em Acta Mathematica}, 176(2):283--294, 1996.
+
+\bibitem{Ozer2026ViscousGCLMRepo}
+Muhammed~Mira\c{c} \"{O}zer.
+\newblock viscous-gclm-banach-cap: Unconditional banach-space computer-assisted
+  proofs, spectral obstructions, and branch termination for self-similar
+  viscous gclm singularities.
+\newblock GitHub repository, 2026.
+
+\bibitem{Saad1993FGMRES}
+Youcef Saad.
+\newblock {A Flexible Inner-Outer Preconditioned GMRES Algorithm}.
+\newblock {\em SIAM Journal on Scientific Computing}, 14(2):461--469, 1993.
+
+\bibitem{SaadSchultz1986}
+Youcef Saad and Martin~H. Schultz.
+\newblock {GMRES: A Generalized Minimal Residual Algorithm for Solving
+  Nonsymmetric Linear Systems}.
+\newblock {\em SIAM Journal on Scientific and Statistical Computing},
+  7(3):856--869, 1986.
+
+\bibitem{Shen1997Polar}
+Jie Shen.
+\newblock {Efficient Spectral-Galerkin Methods III: Polar and Cylindrical
+  Geometries}.
+\newblock {\em SIAM Journal on Scientific Computing}, 18(6):1583--1604, 1997.
+
+\bibitem{SquireTrapp1998}
+William Squire and George Trapp.
+\newblock {Using Complex Variables to Estimate Derivatives of Real Functions}.
+\newblock {\em SIAM Review}, 40(1):110--112, 1998.
+
+\bibitem{Tao2009Hypo}
+Terence Tao.
+\newblock {Global regularity for a logarithmically supercritical
+  hyperdissipative Navier--Stokes equation}.
+\newblock {\em Analysis \& PDE}, 2(3):361--366, 2009.
+
+\bibitem{Tao2016}
+Terence Tao.
+\newblock {Finite time blowup for an averaged three-dimensional Navier-Stokes
+  equation}.
+\newblock {\em Journal of the American Mathematical Society}, 29(3):601--674,
+  2015.
+
+\bibitem{Trefethen2000}
+Lloyd~N. Trefethen.
+\newblock {\em {Spectral Methods in MATLAB}}.
+\newblock Society for Industrial and Applied Mathematics, 2000.
+
+\bibitem{TrefethenEmbree2005}
+Lloyd~N. Trefethen and Mark Embree.
+\newblock {\em {Spectra and Pseudospectra}}.
+\newblock Princeton University Press, 2005.
+
+\bibitem{Vabishchevich2015JCP}
+Petr~N. Vabishchevich.
+\newblock {Numerically solving an equation for fractional powers of elliptic
+  operators}.
+\newblock {\em Journal of Computational Physics}, 282:289--302, 2015.
+
+\bibitem{WangLaiGomezSerranoBuckmaster2023}
+Y.~Wang, C.-Y. Lai, J.~G{\'o}mez-Serrano, and T.~Buckmaster.
+\newblock {Asymptotic Self-Similar Blow-Up Profile for Three-Dimensional
+  Axisymmetric Euler Equations Using Neural Networks}.
+\newblock {\em Physical Review Letters}, 130(24):244002, 2023.
+
+\end{thebibliography}

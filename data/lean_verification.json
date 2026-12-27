@@ -1,0 +1,115 @@
+{
+  "experiment": "dataset",
+  "parameters": {
+    "lean_project_dir": "lean_proofs",
+    "mathlib_dependency": false,
+    "theorems": [
+      "boussinesq_max_principle_exclusion",
+      "axisym_ns_scaling_and_anisotropic_rigidity",
+      "boussinesq_corridor_certification",
+      "radii_polynomial_contraction",
+      "discrete_cap_80x56_contraction",
+      "bulk_nk_two_inv_80x56_contraction"
+    ]
+  },
+  "elapsed_sec": 1.1206969170016237,
+  "residual_inf": 0.0,
+  "operator_cond": 1.0,
+  "jacobian_cond": 1.0,
+  "converged": true,
+  "validated": true,
+  "source_scan": {
+    "lean_files": [
+      "lean_proofs/CheckAxioms.lean",
+      "lean_proofs/NSSingularityProofs/BoussinesqAndNS.lean",
+      "lean_proofs/NSSingularityProofs/OrderedField.lean",
+      "lean_proofs/NSSingularityProofs/RadiiPolynomialCAP.lean",
+      "lean_proofs/NSSingularityProofs/RatQ.lean",
+      "lean_proofs/NSSingularityProofs.lean"
+    ],
+    "sorry_count": 0,
+    "sorry_hits": [],
+    "custom_axiom_count": 0,
+    "custom_axiom_hits": []
+  },
+  "lean_verification": {
+    "lean_installed": true,
+    "lean_version": "Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)",
+    "lake_version": "Lake version 5.0.0-410fab7 (Lean version 4.14.0)",
+    "lake_build_returncode": 0,
+    "lake_build_elapsed_sec": 0.13479191600345075,
+    "lake_build_stdout": "Build completed successfully.",
+    "lake_build_stderr": "",
+    "check_axioms_returncode": 0,
+    "check_axioms_elapsed_sec": 0.6342517079901882,
+    "check_axioms_output": "'NSSingularityProofs.boussinesq_max_principle_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NSSingularityProofs.axisym_ns_scaling_and_anisotropic_rigidity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NSSingularityProofs.boussinesq_corridor_certification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NSSingularityProofs.radii_polynomial_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NSSingularityProofs.discrete_cap_80x56_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NSSingularityProofs.bulk_nk_two_inv_80x56_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'boussinesq_corridor_ratQ_flagship' depends on axioms: [propext, Classical.choice, Quot.sound]\n'discrete_cap_80x56_ratQ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "parsed_theorem_axioms": {
+      "NSSingularityProofs.boussinesq_max_principle_exclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NSSingularityProofs.axisym_ns_scaling_and_anisotropic_rigidity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NSSingularityProofs.boussinesq_corridor_certification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NSSingularityProofs.radii_polynomial_contraction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NSSingularityProofs.boussinesq_2d_discrete_cap_80x56_contraction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "NSSingularityProofs.boussinesq_2d_bulk_nk_two_inv_80x56_contraction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "boussinesq_corridor_ratQ_flagship": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "boussinesq_2d_discrete_cap_80x56_ratQ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "sorry_ax_detected": false,
+    "disallowed_axioms": [],
+    "all_theorems_kernel_clean": true
+  },
+  "python_sympy_exact_verification": {
+    "sympy_version": "1.14.0",
+    "thm1_max_principle_ok": true,
+    "thm2_axisym_ns_rigidity_ok": true,
+    "thm3_boussinesq_corridor_ok": true,
+    "thm3_exact_bounds": {
+      "live_p6_inside_rat_box": true,
+      "inv_2cl_interval": [
+        "500000/2920639",
+        "125000/730121"
+      ],
+      "sigma_nu_at_01711_upper": -0.0005573342,
+      "sigma_nu_at_01713_lower": 0.0005578184,
+      "sigma_nu_at_025_lower": 0.460242
+    },
+    "thm4_radii_polynomial_ok": true,
+    "thm4_symbolic_defect_identity": "Y_0*(4*Y_0*Z_2 - 1)",
+    "thm4_exact_80x56_eta_disc_l2_ub": "432801718713/3125000000000000",
+    "thm4_exact_80x56_eta_disc_l2_ub_float": 0.00013849654998816,
+    "thm4_exact_80x56_bulk_nk_eta_ub": "222111/1000000000000",
+    "thm4_exact_80x56_bulk_nk_eta_ub_float": 2.22111e-07
+  },
+  "dataset_id": "lean_verification"
+}

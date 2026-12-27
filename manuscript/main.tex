@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\sloppy
+
+\DeclareGraphicsExtensions{.pdf,.png}
+
+\title{\textbf{Unregularized Polar Spectral Continuation, Weighted Resolvent Bounds, and Boundary-Driven Bifurcations in 2D/3D Hypodissipative Fluid Singularities}}
+
+\author{Muhammed Mira\c{c} \"Ozer\\[4pt]
+\small Department of Aircraft Maintenance and Repair, Faculty of Applied Sciences,\\
+\small \.{I}stanbul Ayd{\i}n University, Istanbul 34295, Turkey\\
+\small E-mail: \href{mailto:mmiracozer@aydin.edu.tr}{mmiracozer@aydin.edu.tr}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An unregularized 64/128-bit spectral continuation, fractional-operator, and validated-numerics framework is developed for unforced ($\mathbf{f} \equiv 0$) self-similar singularities in hypodissipative two-dimensional (2D) Boussinesq and three-dimensional (3D) axisymmetric fluid flows. Every locked equilibrium satisfies $\|F\|_\infty < 10^{-12}$ with zero artificial viscosity, zero spectral filtering, and zero amplitude clipping. On the 2D Boussinesq half-plane $\mathbb{R}^2_+$, power-stretched radial grids ($p = 6$), direct Kosloff--Tal-Ezer $+\sinh$ angular clustering, Schur-complement Poisson inversion, and a row-scaled $L^2$-Galerkin Balakrishnan realization of $(-\Delta)^\alpha$ achieve relative errors of $1.05 \times 10^{-11}$ (Neumann $X$-odd, $80\times 64$) and $1.75 \times 10^{-12}$ (Neumann $X$-even) against Bessel-$J_n$ Hankel quadratures, with $3.34 \times 10^{-13}$ error for complex-step $\partial_\alpha (-\Delta)^\alpha$.
+
+From the inviscid Euler base ($c_l^{\mathrm{Euler}} = 2.9205613 \pm 7.8\times 10^{-7}$, $\alpha_{\mathrm{inv}} = 0.1712000$), compactified continuation in $\tau = \hat{\nu}/(1+\hat{\nu}) \in [0, 1]$ probes the open corridor $\alpha \in (0.171200, 0.25]$. Under momentum-only dissipation ($\kappa = 0$), the branch enters supercritically ($d\alpha/d\hat{\nu}|_{0^+} = +9.309\times 10^{-4}$), folds at $\alpha_{\max}^{\mathrm{Reg\,I}} = 0.17214458$ ($\tau_* = 0.966022$, covering $1.1988\%$ of the corridor), and terminates at a stable $\tau = 1$ fractional Stokes--Boussinesq limit ($c_l^{\mathrm{SB}} = 2.904630 \pm 2.22\times 10^{-5}$, $\alpha_{\mathrm{SB}} = 0.172139 \pm 1.31\times 10^{-6}$). Fifty-digit Arb enclosures certify the bistable gap $\Delta\alpha = (5.622 \pm 0.891)\times 10^{-6} > 0$. Physical-space 2D IMEX ARS(2,2,2) evolution at $\tau = 0.50$ reproduces exact blowup to $2.53\times 10^{-8}$, while exact two-constraint dynamic-rescaling SDIRK2 integrations at fixed $\alpha_{\mathrm{bi}} = 0.17215295$ ($48\times 32$) initialized from the $M_{\mathrm{phys}} = 1$ upper-branch saddle along $\pm v_{\mathrm{dil}}$ resolve the codimension-1 basin boundary separating attraction to the $M_{\mathrm{phys}} = 0$ lower branch from departure toward $\tau \to 1$ (step-halving relative error $9.16\times 10^{-8}$). Under insulated thermal diffusion ($H|_{y=0}=0$), both $\mathrm{Pr}=1$ and $\nu=0$ branches exit subcritically ($M_{\mathrm{phys}}=1$, Fredholm additivity residual $1.34\times 10^{-12}$) with a $\phi^{2\alpha}$ wall layer cured by $\beta = 2.0$ angular grading and $L^2(\mathrm{d}\phi)$ Galerkin projection ($19.4\times$ interior error drop at $\hat{\kappa}=1$). Adaptive radial scaling $L_r(\hat{\kappa}) \in [20, 120]$ completes continuation to $\hat{\kappa}=10.0$ on $(64, 48)$ and reduces the spurious $\mathrm{Pr}=1$ rebound by $43\times$ (to $+5.48\times 10^{-5}$), settling it as a finite-resolution artifact, whereas $\nu=0$ descends monotonically to $\alpha = 0.08400$. Isothermal walls ($\Xi|_{y=0}=0$) break down via a $\phi_1^{-0.3287}$ wall spike.
+
+Singular two-sided Chen--Hou $L^2_w$ radial weighting cuts the $(80, 56)$ inverse norm $\|L_w^{-1}\|_2$ by $32.4\times$ ($350{,}987 \to 10{,}844$) and closes direct two-inverse finite-dimensional core contractions $2Y_0^{\mathrm{dir}} Z_2^{\mathrm{dir}} < 1$ on $96\times 68$ for Euler ($2.18\times 10^{-3}$), Viscous $\tau=0.50$ ($1.33\times 10^{-3}$), and Stokes--Boussinesq ($5.53\times 10^{-2}$). In 3D axisymmetric free space over $\alpha \in [0.10, 0.35]$, four initial-data families exhibit $2.27\times\text{--}8.02\times$ core broadening and $0/48$ deflated JFNK roots. Conversely, 3D cylindrical-wall curvature ($\varepsilon \in [0, 0.025]$) lowers Euler/viscous exponents ($d\alpha_{\mathrm{Eul}}/d\varepsilon|_0 = -0.4327$) while raising the Stokes--Boussinesq endpoint ($d\alpha_{\mathrm{SB}}/d\varepsilon|_0 = +0.2299$), shifting the global ceiling to $\tau = 1$ with linear $O(\varepsilon_0)$ short-time physical 3D--2D core deviation.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hypodissipative Boussinesq equations; Polar spectral methods; Balakrishnan fractional Laplacian; Bistable separatrix; Weighted resolvent bounds; 3D cylindrical curvature\\
+\noindent\textbf{MSC 2020:} 35Q35, 35B44, 65N35, 65M70, 65G20, 37M20
+
+\section{Introduction}\label{sec:1}
+Whether smooth, finite-energy, unforced ($\mathbf{f} \equiv 0$) incompressible flows can form finite-time singularities remains one of the central open questions in mathematical fluid mechanics. Following Leray's formulation of weak solutions and backward self-similar profiles for the three-dimensional (3D) Navier--Stokes equations \cite{Leray1934}, Caffarelli, Kohn, and Nirenberg established partial regularity for suitable weak solutions \cite{CaffarelliKohnNirenberg1982}, and Ne\v{c}as, R\r{u}\v{z}i\v{c}ka, and \v{S}ver\'ak excluded nontrivial smooth Type~I self-similar profiles in $L^3(\mathbb{R}^3)$ \cite{NecasRuzickaSverak1996}. Replacing standard viscosity by fractional dissipation $\nu(-\Delta)^\alpha$ interpolates continuously between inviscid Euler flow ($\alpha = 0$) and Newtonian Navier--Stokes ($\alpha = 1$). Partial regularity extends into the hypodissipative range $\alpha < 1$ \cite{KatzPavlovic2002}, logarithmic hyperdissipation guarantees global regularity \cite{Tao2009Hypo}, weak hypodissipation admits non-unique Leray solutions \cite{ColomboDeLellisDeRosa2018}, and Tao constructed finite-time blowup for an averaged 3D Navier--Stokes system preserving exact energy cancellation \cite{Tao2016}.
+
+Across axisymmetric 3D geometries, solid boundaries separate transient amplification from sustained singularity formation. Along the symmetry axis of $\mathbb{R}^3$, Hou and Li identified dynamic depletion preventing finite-time blowup in an exact 1D reduction \cite{HouLi2008}, while high-Reynolds-number 3D axisymmetric Navier--Stokes simulations reported intense transient focusing near the axis \cite{Hou2023FoCM}. In contrast, impermeable boundaries block convective escape and anchor stagnation points: Kiselev and \v{S}ver\'ak proved double-exponential vorticity-gradient growth on the boundary of a 2D disk \cite{KiselevSverak2014}, and Luo and Hou observed rapid self-similar-like vorticity growth at a stagnation point on a solid cylindrical wall \cite{LuoHou2014,LuoHou2014MMS}. Away from the symmetry axis, the meridian-plane dynamics near the cylindrical wall reduces at leading order to the 2D Boussinesq equations on the half-plane $\mathbb{R}^2_+ = \{(x,y): x\in\mathbb{R},\; y\ge 0\}$. Combining singular-weighted estimates with computer-assisted interval arithmetic, Chen and Hou proved finite-time, nearly self-similar blowup for both the 2D Boussinesq half-plane and 3D axisymmetric Euler with a solid boundary, first in $C^{1,\alpha}$ \cite{ChenHou2021CMP} and then for smooth finite-energy data \cite{ChenHou2022PartI,ChenHou2023PartII}. In free space $\mathbb{R}^3$, Elgindi proved blowup for $C^{1,\alpha}$ zero-swirl axisymmetric Euler data \cite{Elgindi2021}, and Wang et al. computed asymptotic self-similar Euler profiles numerically \cite{WangLaiGomezSerranoBuckmaster2023}. Active-scalar self-similar solutions \cite{CastroCordoba2010} and recent 2026 rigidity theorems for self-similar 3D Euler profiles \cite{ConstantinIgnatovaVicol2026Euler}, Type~II axisymmetric Navier--Stokes scales \cite{ConstantinIgnatovaVicol2026EulerLength}, and real-analytically forced axisymmetric cores \cite{ConstantinIgnatovaVicol2026AnalyticForcing} place renewed focus on unforced ($\mathbf{f} \equiv 0$) hypodissipative dynamics.
+
+Adding fractional momentum viscosity $\nu(-\Delta)^\alpha \omega$ and fractional thermal diffusivity $\kappa(-\Delta)^\alpha \theta$ to the unforced 2D Boussinesq equations on $\mathbb{R}^2_+$ gives a sharp test of viscous singularity survival. Under dynamic self-similar rescaling around a blowup time $T^*$ with length-scale rate $c_l > 0$ and vorticity rate $c_\omega = -1$, the rescaled viscosity evolves as $\hat{\nu}(t) = \nu(T^* - t)^{2\alpha c_l - 1}$, so exact scale balance enforces
+\begin{equation}\label{eq:alpha_balance}
+  \alpha = \frac{1}{2 c_l}.
+\end{equation}
+On the $80\times 56$ polar grid developed here, the unforced inviscid 2D Boussinesq Euler profile locks at $c_l^{\mathrm{Euler}} = 2.9205613 \pm 7.8\times 10^{-7}$, fixing $\alpha_{\mathrm{inv}} = 1/(2c_l^{\mathrm{Euler}}) = 0.1712000 \pm 4.5\times 10^{-8}$. For $\alpha < \alpha_{\mathrm{inv}}$, $\hat{\nu}(t) \to 0$ as $t \to T^*$ and the Euler profile dominates asymptotically; at $\alpha = 0.25$ ($c_l = 2$), the maximum-principle scaling barrier for bounded buoyancy is reached. Between these bounds lies the open hypodissipative corridor
+\begin{equation}\label{eq:corridor}
+  \alpha \in (\alpha_{\mathrm{inv}},\, 0.25] = (0.171200,\, 0.25].
+\end{equation}
+A smooth family of unforced self-similar equilibria leaving the Euler base at $\hat{\nu}=0$ (or $\hat{\kappa}=0$) faces four mutually exclusive fates:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Outcome 0 (Subcritical exit):} Negative initial slope ($d\alpha/d\hat{\nu}|_{0^+} < 0$ or $d\alpha/d\hat{\kappa}|_{0^+} < 0$), retreating below $\alpha_{\mathrm{inv}}$.
+  \item \textbf{Outcome 1 (Interior fold ceiling):} Supercritical entry into $\alpha > \alpha_{\mathrm{inv}}$, reaching a saddle-node fold $\alpha_{\max} < 0.25$ where a real scaling eigenvalue changes sign, then turning back toward $\hat{\nu}\to\infty$.
+  \item \textbf{Outcome 2 (Dynamic instability):} A Hopf pair or non-scaling real eigenvalue crossing into the right half-plane before $\alpha = 0.25$.
+  \item \textbf{Outcome 3 (Corridor traversal):} Unbroken continuation without unstable non-symmetry modes up to the scaling barrier $\alpha \to 0.25^-$.
+\end{itemize}
+
+Resolving these outcomes is numerically unforgiving: the entire momentum-only rise above $\alpha_{\mathrm{inv}}$ is only $9.45\times 10^{-4}$, and the bistable gap between the fold ceiling and the infinite-viscosity limit is just $5.62\times 10^{-6}$. Any artificial viscosity, spectral filtering, upwinding, or amplitude clipping would introduce spurious damping comparable to or larger than these intervals and distort the bifurcation topology. Furthermore, algebraic $r^{-1/c_l}$ tails, coordinate poles at $r=0$, non-smooth $\phi^{2\alpha}$ thermal wall layers, nonnormal resolvent amplification ($\|L_\perp^{-1}\|_2 = 350{,}987$ unweighted on $80\times 56$), and non-separable 3D cylindrical curvature must all be handled cleanly without regularization.
+
+\medskip
+\noindent\textbf{Contributions.} This paper builds and validates an unregularized IEEE-754 \texttt{float64}/\texttt{complex128} spectral continuation, fractional-operator, time-integration, and weighted-resolvent framework (with 50-digit \texttt{python-flint} Arb interval enclosures \cite{Johansson2017} and an auxiliary Lean~4 algebraic layer \cite{deMouraUllrich2021}) to answer the 2D/3D hypodissipative singularity questions. Specifically:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item We construct a division-free, row-scaled $L^2$-Galerkin Balakrishnan realization of $(-\Delta)^\alpha$ \cite{Balakrishnan1960,BonitoPasciak2015,Lischke2020JCP} across polar Neumann and Dirichlet wall sectors, verified to $10^{-11}\text{--}10^{-12}$ against independent Bessel-$J_n$ Hankel quadratures with exact complex-step $\partial_\alpha$ sensitivity (Section~\ref{sec:2}).
+  \item We classify the 2D Regime~I ($\kappa=0$) branch as Outcome~1, locking the fold ceiling at $\alpha_{\max} = 0.17214458$ and the $\tau = 1$ fractional Stokes--Boussinesq limit at $\alpha_{\mathrm{SB}} = 0.1721390$, verifying physical-space 2D IMEX ARS(2,2,2) blowup to $2.53\times 10^{-8}$, and mapping the codimension-1 bistable basin boundary separating attraction to the $M_{\mathrm{phys}}=0$ lower branch from departure toward $\tau\to 1$ via exact two-constraint dynamic-rescaling SDIRK2 integrations (Sections~\ref{sec:3.1}--\ref{sec:3.3}).
+  \item We resolve the 2D Regime~II thermal dichotomy: insulated walls ($H|_{y=0}=0$) exit subcritically (Outcome~0, $M_{\mathrm{phys}}=1$) with a $\phi^{2\alpha}$ boundary layer cured by $\beta = 2.0$ angular grading \cite{GuiBabuska1986} and $L^2(\mathrm{d}\phi)$ Galerkin projection; adaptive radial scaling $L_r(\hat{\kappa}) \in [20, 120]$ completes $(64, 48)$ continuation to $\hat{\kappa} = 10.0$ and demonstrates that the shallow $\mathrm{Pr}=1$ rebound is a finite-resolution artifact ($43\times$ drop from $+2.35\times 10^{-3}$ to $+5.48\times 10^{-5}$); isothermal walls ($\Xi|_{y=0}=0$) suffer a singular $\phi_1^{-0.3287}$ wall obstruction (Sections~\ref{sec:3.4}--\ref{sec:3.6}).
+  \item We collapse the unweighted origin-induced resolvent spike by $32.4\times$ via singular two-sided Chen--Hou $L^2_w$ weighting and close direct two-inverse core contractions $\kappa_{\mathrm{dir}} = 2 Y_0^{\mathrm{dir}} Z_2^{\mathrm{dir}} < 1$ on $96\times 68$ across Euler ($2.18\times 10^{-3}$), Viscous ($1.33\times 10^{-3}$), and Stokes--Boussinesq ($5.53\times 10^{-2}$), explicitly separating finite-dimensional core bounds from unconditional infinite-dimensional PDE existence proofs (Section~\ref{sec:4}).
+  \item We contrast 2D half-plane stability against 3D axisymmetric free space ($0/48$ deflated JFNK roots and $2.27\times\text{--}8.02\times$ core broadening over $\alpha\in[0.10,0.35]$) and 3D curved solid-cylinder walls ($\varepsilon\in[0,0.025]$, ceiling transfer to $\tau=1$, linear $O(\varepsilon_0)$ short-time physical 3D--2D deviation; Section~\ref{sec:5}).
+\end{enumerate}
+For comparative context across spatial dimensions, a separate companion study establishes an unconditional, zero-sampling 64-digit Arb Banach-space proof in $B_\gamma = L^1((0,\infty), e^{\gamma\xi}\mathrm{d}\xi)$ for the unbounded 1D viscous generalized Constantin--Lax--Majda model \cite{Ozer2026ViscousGCLMRepo}; all 1D derivations and proofs are kept outside the present manuscript.
+
+\medskip
+\noindent\textbf{Scope and Rigor Boundaries.} Three distinctions are maintained throughout. First, the 2D direct two-inverse closures on $96\times 68$ evaluate $Z_2^{\mathrm{dir}}$ over finite sets of physical, singular-vector, and random directions on the core ($r \le 25$) without analytic tail enclosures for $r > 25$; they are sharp finite-dimensional core a posteriori diagnostics rather than unconditional infinite-dimensional PDE proofs. Second, 3D free-space dynamic rescaling and 48 deflated JFNK scans document broadening across four initial families without excluding Type~II multi-scale or non-axisymmetric singularities. Third, the 3D cylindrical-wall curvature homotopy operates on finite outer cutoffs satisfying $\varepsilon R_{\mathrm{dom}} < 1$ and is paired with short-time physical-space IMEX runs on the full solid cylinder $r \in [0, 1]$.
+
+\section{Governing Equations, Spectral Discretizations, and Validated Operators}\label{sec:2}
+All classical solvers execute in IEEE-754 \texttt{float64}/\texttt{complex128} arithmetic with strict residual tolerance $\|F\|_\infty < 10^{-12}$ on locked equilibria, zero artificial viscosity, zero spectral filtering, and zero amplitude clipping. Standard spectral background follows \cite{Boyd1989,Fornberg1996,Trefethen2000,Canuto2006}; polar and pole-preserving techniques follow \cite{Heinrichs1989,HuangSloan1994JCP,MatsushimaMarcus1995JCP,Shen1997Polar,BoydYu2011JCP}.
+
+\subsection{2D Hypodissipative Boussinesq Half-Plane System and Compactified Homotopy}\label{sec:2.1}
+On $\mathbb{R}^2_+ = \{(x,y): x\in\mathbb{R},\; y\ge 0\}$ with impermeable wall $y=0$, the unforced ($\mathbf{f}\equiv 0$) hypodissipative 2D Boussinesq equations are
+\begin{align}
+  \partial_t \omega + (\mathbf{u}\cdot\nabla)\omega &= \partial_x \theta - \nu(-\Delta_{\mathrm{BC}_\omega})^\alpha \omega, \label{eq:bous_w}\\
+  \partial_t \theta + (\mathbf{u}\cdot\nabla)\theta &= -\kappa(-\Delta_{\mathrm{BC}_\theta})^\alpha \theta, \qquad -\Delta\psi = \omega, \qquad \mathbf{u} = (-\partial_y\psi,\, \partial_x\psi), \label{eq:bous_t}
+\end{align}
+with no-penetration $\psi|_{y=0}=0$, symmetries $\omega(-x,y,t)=-\omega(x,y,t)$ and $\theta(-x,y,t)=\theta(x,y,t)$, and $\alpha \in (0, 1)$. Because self-similar buoyancy $\Theta$ grows algebraically as $r^{1-2/c_l}$ whenever $c_l > 2$, we adopt the gradient variables $(\Omega, \Xi, H) = (\Omega, \Theta_X, \Theta_Y)$ \cite{ChenHou2022PartI,ChenHou2023PartII}. Under $(X, Y) = (x, y)/(T^* - t)^{c_l}$, $\omega = (T^* - t)^{-1}\Omega$, $(\partial_x\theta, \partial_y\theta) = (T^* - t)^{-2}(\Xi, H)$, and $\alpha = 1/(2c_l)$, the stationary self-similar system reads
+\begin{align}
+  F_\Omega &:= \Omega + c_l (r\partial_r\Omega) + (\mathbf{u}\cdot\nabla)\Omega - \Xi + \hat{\nu}(-\Delta_{\mathrm{BC}_\Omega})^\alpha\Omega = 0, \label{eq:FOm}\\
+  F_\Xi &:= 2\Xi + c_l (r\partial_r\Xi) + (\mathbf{u}\cdot\nabla)\Xi + U_X\Xi + V_X H + \hat{\kappa}(-\Delta_{\mathrm{BC}_\Xi})^\alpha\Xi = 0, \label{eq:FXi}\\
+  F_H &:= 2H + c_l (r\partial_r H) + (\mathbf{u}\cdot\nabla) H + U_Y\Xi + V_Y H + \hat{\kappa}(-\Delta_{\mathrm{BC}_H})^\alpha H = 0, \label{eq:FH}
+\end{align}
+closed by the scale-fixing condition $\Omega_r(0, 0) = 1$, where $(\Omega, \Psi, \Xi)$ are odd in $X$ and $H$ is even in $X$. Preserving exact irrotationality $\Xi_Y - H_X = 0$ defines three wall-BC regimes:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Regime~I ($\hat{\nu}>0$, $\hat{\kappa}=0$, momentum-only):} Neumann vorticity wall $\partial_y\Omega|_{y=0}=0$ with $(-\Delta_N)^\alpha\Omega$ in Eq.~\eqref{eq:FOm}.
+  \item \textbf{Regime~II-A ($\hat{\kappa}>0$, insulated wall $\partial_y\theta|_{y=0}=0 \implies H|_{y=0}=0$):} $(-\Delta_N)^\alpha\Omega$, $(-\Delta_N)^\alpha\Xi$, and $(-\Delta_D)^\alpha H$, traced along both $\mathrm{Pr} = \hat{\nu}/\hat{\kappa} = 1$ and pure-thermal ($\hat{\nu}=0$) paths.
+  \item \textbf{Regime~II-B ($\hat{\kappa}>0$, isothermal wall $\theta|_{y=0}=0 \implies \Xi|_{y=0}=0$):} $(-\Delta_N)^\alpha\Omega$, $(-\Delta_D)^\alpha\Xi$, and $(-\Delta_N)^\alpha H$.
+\end{itemize}
+In Regime~I ($\hat{\kappa}=0$), introducing the compactified viscosity $\tau := \hat{\nu}/(1+\hat{\nu}) \in [0, 1]$ and rescaled gradients $\tilde{\Xi} := (1-\tau)\Xi$, $\tilde{H} := (1-\tau)H$ transforms Eq.~\eqref{eq:FOm} into
+\begin{equation}\label{eq:FOm_tau}
+  F_\Omega^{(\tau)} := (1-\tau)\bigl[\Omega + c_l(r\partial_r\Omega) + (\mathbf{u}\cdot\nabla)\Omega\bigr] - \tilde{\Xi} + \tau(-\Delta_N)^\alpha\Omega = 0.
+\end{equation}
+Setting $\tau = 0$ recovers inviscid 2D Boussinesq Euler; setting $\tau = 1$ ($\hat{\nu}=\infty$) yields the exact \textbf{fractional Stokes--Boussinesq ($\alpha$-IPM)} limit:
+\begin{equation}\label{eq:stokes_limit}
+  (-\Delta_N)^\alpha\Omega - \tilde{\Xi} = 0, \qquad F_{\tilde{\Xi}} = 0, \qquad F_{\tilde{H}} = 0, \qquad \Omega_r(0,0) = 1, \qquad \alpha = \frac{1}{2c_l}.
+\end{equation}
+Since $(-\Delta_N)^\alpha(r^{-1/c_l}) \sim r^{-1/c_l - 2\alpha} = r^{-2/c_l}$ matches $\tilde{\Xi} \sim r^{-2/c_l}$, Eq.~\eqref{eq:stokes_limit} is a regular, scale-invariant endpoint.
+
+\subsection{Polar, Rational, and Graded Angular Spectral Discretizations}\label{sec:2.2}
+On unbounded 1D/3D axes, Boyd's pure rational algebraic Chebyshev mapping \cite{Boyd1987ExpMap,Boyd1989},
+\begin{equation}\label{eq:boyd_rat}
+  y_{\mathrm{rat}}(\xi) = L\frac{\xi}{1-\xi^2}, \qquad \xi \in (-1, 1),
+\end{equation}
+eliminates half-integer branch singularities at infinity caused by square-root maps. On the 2D polar quadrant $(r, \phi) \in (0, \infty)\times[0, \pi/2]$ ($X = r\cos\phi$, $Y = r\sin\phi$), the radial coordinate uses the power-stretched map $r(\rho) = L_r(1+\rho)/(1-\rho)^p$ ($p = 6.0$) with interior Chebyshev--Lobatto nodes enforcing origin regularity and far-field decay, yielding scale-invariant operators $r\partial_r$ and $L_r^{\mathrm{pol}} = r^2\partial_{rr} + r\partial_r$. For baseline Regime~I runs, $\zeta \in [-1, 1]$ is mapped directly onto $\phi \in [0, \pi/2]$ via a Kosloff--Tal-Ezer map ($\alpha_{\mathrm{KTE}}=0.91$) \cite{KosloffTalEzer1993} composed with $\sinh$ wall clustering ($\gamma \in \{1.8, 2.4\}$).
+
+To resolve the non-smooth $\phi^{2\alpha}$ wall layer in Regime~II-A, the angular coordinate is replaced by power-law grading \cite{GuiBabuska1986},
+\begin{equation}\label{eq:graded_phi}
+  \phi(\eta) = \frac{\pi}{2}\eta^\beta, \qquad \eta \in [0, 1], \qquad \beta \in \{2.0, 3.0, 4.0\},
+\end{equation}
+paired with a smooth folded-grid Poisson bridge and $L^2(\mathrm{d}\phi)$ Galerkin projection $P_{L^2, H}$ on Eq.~\eqref{eq:FH}. For large thermal diffusivity $\hat{\kappa} \gg 1$, where the buoyancy-gradient peak drifts radially outward, adaptive radial map rescaling $L_r(\hat{\kappa}) \in [20, 120]$ re-interpolates the locked solution spectrally onto an expanded $L_r$ whenever $r_{\mathrm{pk}}/L_r$ leaves $[0.05, 0.35]$ (targeting $r_{\mathrm{pk}}/L_r \approx 0.20$), then re-locks to machine tolerance with zero filtering.
+
+To avoid all $1/r$ divisions in streamfunction inversion, $\Psi = r^2\Phi$ transforms $-\Delta\Psi = \Omega$ into $-(L_r^{\mathrm{pol}} + 4r\partial_r + 4 + \partial_{\phi\phi})\Phi = \Omega$, with $u_r/r = -\Phi_\phi$ and $u_\phi/r = 2\Phi + r\Phi_r$. An orthogonal Schur decomposition of the angular Dirichlet operator decouples each 2D Poisson solve into $N_\phi - 1$ independent 1D radial solves.
+
+\subsection{Row-Scaled \texorpdfstring{$L^2$}{L2}-Galerkin Balakrishnan \texorpdfstring{$(-\Delta)^\alpha$}{(-Delta)^alpha}}\label{sec:2.3}
+On $\mathbb{R}^2_+$, the spectral fractional Laplacian differs from the integral fractional Laplacian near boundaries \cite{Kwasnicki2017,CaffarelliSilvestre2007,Lischke2020JCP}. To avoid $r^{-2}$ amplification near $r=0$ and dense $O(N^6)$ eigendecompositions \cite{Vabishchevich2015JCP,AcetoNovati2017,Harizanov2018,Hofreither2020}, $-\partial_{\phi\phi}$ is diagonalized in its weighted $L^2$-Galerkin SPD weak form across all four $(X\text{-parity}, \text{wall-BC})$ sectors: Neumann $X$-odd ($\mu_k=(2k+1)^2$), Neumann $X$-even ($\mu_k=(2k)^2$, fixing the $k=0$ constant mode analytically and $M$-orthogonalizing all $k\ge 1$ modes against it), Dirichlet $X$-odd ($\mu_k=(2k+2)^2$), and Dirichlet $X$-even ($\mu_k=(2k+1)^2$). Setting $B_k := -L_r^{\mathrm{pol}} + \mu_k I$ and applying Balakrishnan's resolvent integral \cite{Balakrishnan1960,BonitoPasciak2015} with the row-wise change of variables $t = r^2 e^s$ cancels $r^{-2}$ identically:
+\begin{equation}\label{eq:balakrishnan}
+  K_k(\alpha) = \frac{\sin(\pi\alpha)}{\pi} \sum_{j=1}^{M_s} w_j e^{\alpha s_j} \bigl(e^{s_j}\mathrm{diag}(r^2) + B_k\bigr)^{-1} B_k, \qquad (-\Delta_{\mathrm{BC}})^\alpha = \sum_k \Pi_k^\top K_k(\alpha)\Pi_k,
+\end{equation}
+with composite quadrature spacing $h_s = 0.35$. Evaluating Eq.~\eqref{eq:balakrishnan} at $\alpha + i h_{\mathrm{cs}}$ ($h_{\mathrm{cs}}=10^{-30}$) returns exact complex-step derivatives $\partial_\alpha(-\Delta_{\mathrm{BC}})^\alpha$ without recomputing real radial LU factorizations. Forming $(-\Delta_{\mathrm{BC}})^\alpha{}^\top$ directly from $K_k(\alpha)^\top$ gives exact discrete adjoints for weighted resolvent calculations.
+
+\subsection{Complex-Step FGMRES Continuation, Physical IMEX, and Bistable SDIRK2}\label{sec:2.4}
+Directional Jacobian products use the subtraction-free complex-step formula \cite{SquireTrapp1998,MartinsSturdzaAlonso2003}:
+\begin{equation}\label{eq:cstep}
+  J(x;\tau) v = \frac{\mathrm{Im}\,F(x + i h_{\mathrm{cs}} v;\, \tau)}{h_{\mathrm{cs}}}, \qquad h_{\mathrm{cs}} = 10^{-30}.
+\end{equation}
+Bordered Newton and Keller pseudo-arclength systems \cite{DoedelKellerKernevez1991} are solved by twice-reorthogonalized Modified Gram--Schmidt flexible GMRES \cite{SaadSchultz1986,Saad1993FGMRES,KnollKeyes2004} with a right block-LU local preconditioner $(A_\Omega, A_{\Xi H})$ omitting nonlocal Biot--Savart coupling. Direct block assembly (eliminating zero-filled Kronecker matrices) reduces $96\times 68$ peak memory from $8.2\text{ GB}$ to $1.89\text{ GB}$ for triple locks and $2.92\text{ GB}$ for full CAP runs. Saddle-node peaks are located by cubic Hermite interpolation of $\alpha(\tau)$ and $d\alpha/d\tau$.
+
+Physical-space 2D blowup verification advances Eqs.~\eqref{eq:bous_w}--\eqref{eq:bous_t} with the $L$-stable IMEX ARS(2,2,2) scheme \cite{AscherRuuthSpiteri1997,KennedyCarpenter2003} ($\gamma_{\mathrm{ARS}} = 1 - 1/\sqrt{2}$), inverting $(I + \gamma_{\mathrm{ARS}}\Delta t\,\nu K_k(\alpha))^{-1}$ implicitly in the angular eigenbasis while stepping nonlinear transport, stretching, and buoyancy explicitly.
+
+To integrate trajectories inside the narrow Regime~I bistable window $\alpha_{\mathrm{bi}} \in (\alpha_{\mathrm{SB}}, \alpha_{\max})$ where two viscous equilibria coexist, we formulate an exact two-constraint compactified dynamic-rescaling ODE $\mathrm{d}_s U = G(U)$ for $U = [\Omega, \tilde{\Xi}, \tilde{H}, \tau]^\top$ at fixed $\alpha = \alpha_{\mathrm{bi}}$, enforcing both $p_1(\Omega) = \partial_r\Omega(0,0) = 1$ and $p_2(\Omega) = \Omega(r_{\mathrm{ref}}, 0) = C_2 := \Omega_{\mathrm{upper}}(r_{\mathrm{ref}}, 0)$, with
+\begin{equation}\label{eq:tau_ode}
+  \frac{\mathrm{d}\tau}{\mathrm{d}s} = \tau(1-\tau)\bigl(2\alpha_{\mathrm{bi}} c_l(s) - c_\omega(s)\bigr).
+\end{equation}
+On $(48, 32)$, the exact dense Jacobian $D_U G(U)$ ($4463\times 4463$, verified to $1.59\times 10^{-15}$ against complex-step JVP) powers projected Newton equilibrium locks ($\|G\|_\infty < 10^{-12}$), shift-invert ARPACK computation of the unique unstable dilation mode $v_{\mathrm{dil}}$ ($\lambda_{\mathrm{dil}} > 0$), and $L$-stable second-order Modified-Newton SDIRK2 time stepping ($\gamma = 1 - 1/\sqrt{2}$), cross-checked independently against explicit-convection IMEX ARS(2,2,2) and full-trajectory $\Delta t/2$ halving.
+
+\subsection{Singular-Weighted \texorpdfstring{$L^2_w$}{L2w} Resolvent Bounds and Direct Two-Inverse CAP}\label{sec:2.5}
+Let $J_{\mathrm{PDE}} = \partial F_{\mathrm{PDE}}/\partial(\Omega, \Xi, H)$, let $Q_{\mathrm{sym}} \in \mathbb{R}^{n_{\mathrm{pde}}\times 2}$ span the two Lie symmetry modes $(v_{\mathrm{time}}, v_{\mathrm{dil}})$, and equip the discrete space with the two-sided singular Chen--Hou radial weight $W = \mathrm{diag}(w(r_i))$:
+\begin{equation}\label{eq:weight}
+  w(r) = \left(1 + \left(\frac{r_0}{r}\right)^2\right)^{q/2} \left(1 + \left(\frac{r}{R_0}\right)^2\right)^{s_{\mathrm{far}}/2}, \qquad (q, r_0, s_{\mathrm{far}}, R_0) = (0.75, 0.20, 0.15, 10.0),
+\end{equation}
+selected from a 15-candidate sweep (Supplementary Table~S3). Defining $\|u\|_w := \|Wu\|_2$, $Q_{w,\mathrm{sym}} = \mathrm{qr}(WQ_{\mathrm{sym}})$, $P_{\perp,w} = I - Q_{w,\mathrm{sym}} Q_{w,\mathrm{sym}}^\top$, and the similarity-transformed operator and its adjoint,
+\begin{equation}\label{eq:Lw}
+  L_w := P_{\perp,w} W(-J_{\mathrm{PDE}})W^{-1} P_{\perp,w}, \qquad L_w^\top := P_{\perp,w} W^{-1}(-J_{\mathrm{PDE}}^\top)W P_{\perp,w},
+\end{equation}
+the reciprocal singular values $B_w := \|L_w^{-1}\|_2 = \sigma_1^{-1}(L_w)$ and $\sigma_2^{-1}(L_w)$ are computed via dense LU up to $48\times 32$ and matrix-free $W$-scaled bordered FGMRES with Hermitian Lanczos on $(L_w^\top L_w)^{-1}$ up to $96\times 68$. Pseudospectral and Kreiss diagnostics \cite{TrefethenEmbree2005} track $M_{0,w} = \sup_\omega \|(i\omega I - L_w)^{-1}\|_2$ and $\mathcal{K}_w = \sup_{\mathrm{Re}\,z>0} (\mathrm{Re}\,z)\|(zI - L_w)^{-1}\|_2$.
+
+Three distinct Radii-Polynomial diagnostics \cite{DayLessardMischaikow2007,ArioliKoch2010,vandenBergLessard2015,GomezSerrano2019,NakaoPlumWatanabe2019} are evaluated: (i) the discrete two-inverse Newton--Kantorovich product $\kappa_{\mathrm{NK},w} := 2\varepsilon_{\mathrm{disc},w,\ell^2} B_w^2 C_{\mathrm{NL},w}$; (ii) the single-inverse continuous core product $\eta_{\mathrm{cont,core},w}^{\mathrm{full}} := 4\varepsilon_{\mathrm{cont,core},w} B_w C_{\mathrm{NL},w}$ ($r \le 25$); and (iii) the sharp direct two-inverse product applying $L_w^{-1}$ directly via FGMRES:
+\begin{equation}\label{eq:twoinv}
+  Y_0^{\mathrm{dir}} := \|L_w^{-1} F_{\mathrm{cont}}\|_w, \qquad Z_2^{\mathrm{dir}} := \sup_{\|h\|_w=1} \|L_w^{-1} D^2 F(x^*)[h,h]\|_w, \qquad \kappa_{\mathrm{dir}} := 2 Y_0^{\mathrm{dir}} Z_2^{\mathrm{dir}}.
+\end{equation}
+Whenever $\kappa_{\mathrm{dir}} < 1$, roots $r_- < r_+$ of $p(r) = \frac{1}{2} Z_2^{\mathrm{dir}} r^2 - r + Y_0^{\mathrm{dir}}$ and universal constant intervals are enclosed in 50-digit \texttt{python-flint} Arb ball arithmetic \cite{Johansson2017}.
+
+\subsection{3D Axisymmetric Free-Space and Curved Cylindrical-Wall Formulations}\label{sec:2.6}
+In free space $\mathbb{R}^3$, Hou--Li variables $(u_1, \omega_1, \psi_1) = (u^\theta, \omega^\theta, \psi^\theta)/r$ on $(r, z)\in[0,\infty)^2$ mapped by Eq.~\eqref{eq:boyd_rat} satisfy $-\Delta_5 \psi_1 = \omega_1$, where $\Delta_5 = \partial_{rr} + \frac{3}{r}\partial_r + \partial_{zz}$, and $(-\Delta_5)^\alpha$ is diagonalized via Hankel--Fourier transforms. Dynamic rescaling integrates over $\tau \in [0, 6.0]$ with IMEX ARS(2,2,2) across four initial families; root searches apply Farrell deflation \cite{FarrellBirkissonFunke2015} around zero.
+
+To connect the flat half-plane continuously to Luo--Hou cylindrical geometry ($r\in[0, R_{\mathrm{cyl}}]$) \cite{LuoHou2014,LuoHou2014MMS}, local polar coordinates $y = R_{\mathrm{cyl}} - r = \rho\sin\phi$, $z = \rho\cos\phi$ with dimensionless curvature $\varepsilon := \ell / R_{\mathrm{cyl}}$ yield the exact non-separable Biot--Savart equation
+\begin{equation}\label{eq:cyl_bs}
+  -\Delta_{2\mathrm{D}}\psi + \frac{\varepsilon}{1-\varepsilon\rho\sin\phi}\,\partial_y\psi + \frac{\varepsilon^2}{(1-\varepsilon\rho\sin\phi)^2}\,\psi = \omega^\theta,
+\end{equation}
+valid on any cutoff $\rho \in (0, R_{\mathrm{dom}})$ with $\varepsilon R_{\mathrm{dom}} < 1$. At $\varepsilon = 0$, Eq.~\eqref{eq:cyl_bs} collapses identically to the 2D Boussinesq half-plane. For $\varepsilon > 0$, it is inverted directly by full polar collocation with left-eigenvector origin compatibility, while the rank-1 null space of the homogeneous gradient block $A_{\Xi H}$ ($\sigma_{\min} = 2.22\times 10^{-16}$) is stabilized purely inside the preconditioner. Paired physical-space 3D IMEX ARS(2,2,2) runs on the full solid cylinder $r\in[0, 1]$ advance mapped 2D Euler and viscous $\tau=0.50$ profiles at $\varepsilon_0 \in \{0.02, 0.04\}$ over $t\in[0, 0.12\,T_0]$.
+
+\medskip
+\noindent\textbf{Summary of Independent Operator Verification.} Full benchmark tables and runtime logs appear in Supplementary Tables~S1 and~S2. Briefly, Boyd's rational map doubles the 5D algebraic Poisson convergence slope ($-3.050 \to -6.128$, $412.1\times$ error drop at $N=40$, Gaussian error $2.89\times 10^{-15}$), while 5D Hankel--Fourier $(-\Delta_5)^\alpha$ matches analytical integrals to $9.93\times 10^{-13}$ ($\alpha=0.50$). On 2D polar fields ($r\le 25$), row-scaled Balakrishnan $(-\Delta)^\alpha$ matches composite Gauss--Legendre Bessel-$J_n$ Hankel quadratures (themselves $1.33\times 10^{-15}$ vs.\ 50-digit \texttt{mpmath}) to $1.05\times 10^{-11}$ (Neumann $X$-odd, $80\times 64$), $1.75\times 10^{-12}$ (Neumann $X$-even, $\alpha\le 0.25$), and $5.48\times 10^{-11}$ / $1.48\times 10^{-10}$ (Dirichlet $X$-odd/$X$-even, $64\times 48$), with complex-step $\partial_\alpha$ error $3.34\times 10^{-13}$. On graded $\beta=3.0$, core Hankel error is $7.55\times 10^{-12}$ and $\|P_{L^2,H}^2 - P_{L^2,H}\|_\infty = 3.69\times 10^{-12}$. Weighted discrete adjoint identities hold to $\le 2.24\times 10^{-14}$ ($1.51\times 10^{-16}$ on $96\times 68$ Euler), matrix-free FGMRES/Lanczos matches dense LU singular values to $3.56\times 10^{-13}$ (Euler) and $4.44\times 10^{-13}$ (Viscous), 3D cylindrical Biot--Savart MMS at $\varepsilon=0.02$ reaches $1.45\times 10^{-13}$ (solid-cylinder $L_5^D$ MMS $4.37\times 10^{-14}$), and ARS(2,2,2) confirms temporal order $1.96\text{--}2.00$.
+
+\section{2D Hypodissipative Boussinesq Bifurcations and Bistable Dynamics}\label{sec:3}
+\subsection{Inviscid Euler Base Profile and Multi-Grid Lock}\label{sec:3.1}
+Whereas direct Cartesian $(\Omega, \Theta)$ continuation stalls at $\|F\|_\infty = 2.00$ due to growing $\Theta \sim r^{1-2/c_l}$, polar gradient continuation in $(\Omega, \Xi, H)$ locks cleanly from $(32, 24)$ through $(80, 56)$ at $L_r \in \{16, 20, 24\}$ in $2\text{--}6$ Newton steps ($\|F\|_\infty \le 4.90\times 10^{-13}$, Poisson residual $\le 8.71\times 10^{-13}$, divergence $\le 7.24\times 10^{-14}$). On the flagship $(80, 56, L_r=20)$ mesh,
+\begin{equation}\label{eq:euler_lock}
+  c_l^{\mathrm{Euler}} = 2.92056133, \qquad \alpha_{\mathrm{inv}} = \frac{1}{2c_l^{\mathrm{Euler}}} = 0.17119997,
+\end{equation}
+with $\|F\|_\infty = 3.33\times 10^{-13}$, curl-free error $2.25\times 10^{-6}$ ($8.14\times 10^{-7}$ off-grid), core ($r\le 25$) off-grid PDE residual $3.77\times 10^{-7}$, and spectral tail ratio $1.73\times 10^{-5}$. Far-field decay slopes agree with self-similar theory ($\Omega\sim r^{-0.3405}$ vs.\ $-1/c_l = -0.3424$; $\Xi\sim r^{-0.6887}$ vs.\ $-0.6848$). Varying $L_r\in\{16,20,24\}$ shifts $c_l$ by at most $\Delta c_l = 7.76\times 10^{-7}$ ($\pm 4.55\times 10^{-8}$ in $\alpha_{\mathrm{inv}}$); extending to $(96, 68)$ agrees within $\Delta c_l \le 5.61\times 10^{-7}$. Linear stability recovers $\lambda_{\mathrm{time}} = 1.00000000071$ (overlap $1.000000$) and $\lambda_{\mathrm{dil}} = -9.75\times 10^{-6}$ (overlap $0.9999999999$), with all bulk modes in $\mathrm{Re}(\lambda_{\mathrm{bulk}}) \le -0.29610$ ($M_{\mathrm{phys}}=0$).
+
+\subsection{Regime I: Fold Ceiling, Stokes--Boussinesq Limit, and Physical 2D IMEX Blowup}\label{sec:3.2}
+Complex-step Fredholm differentiation at $\hat{\nu} = 0^+$ ($\kappa = 0$, Neumann wall $\partial_y\Omega|_{y=0}=0$; consistency $2.22\times 10^{-16}$) yields strictly positive entry slopes across every tested grid:
+\begin{equation}\label{eq:reg1_slope}
+  \left.\frac{d\alpha}{d\hat{\nu}}\right|_{0^+} = \begin{cases}
+    +8.8310\times 10^{-4}, & (48\times 32,\; L_r=20), \\
+    +9.1619\times 10^{-4}, & (64\times 48,\; L_r=16), \\
+    +9.3087\times 10^{-4}, & (64\times 48,\; L_r=20,\;\; dc_l/d\hat{\nu}|_{0^+} = -0.015881),
+  \end{cases}
+\end{equation}
+ruling out Outcome~0. Compactified continuation across $\tau \in [0, 1]$ (Figures~\ref{fig:1} and~\ref{fig:2}(a)--(b)) selects \textbf{Outcome~1 (interior fold ceiling)}. On $(80, 56, L_r=20)$, the saddle-node turning point sits at
+\begin{equation}\label{eq:fold_lock}
+  \tau_* = 0.966022 \;\; (\hat{\nu}_* = 28.431), \qquad c_l(\tau_*) = 2.90453522, \qquad \alpha_{\max}^{\mathrm{Reg\,I}} = 0.17214458,
+\end{equation}
+with grid uncertainty $\pm 1.05\times 10^{-6}$ (scale uncertainty $\pm 2.57\times 10^{-6}$), spanning only $(1.1988 \pm 0.0091)\%$ of $(\alpha_{\mathrm{inv}}, 0.25]$. No complex pair approaches the imaginary axis ($\mathrm{Re}(\lambda_{\mathrm{bulk}})\le -0.2961$ on $80\times 56$), ruling out Outcomes~2 and~3. Stability exchange occurs solely via the broken dilation mode $\lambda_{\mathrm{dil}}(\tau)$: $-9.75\times 10^{-6}$ ($\tau=0$), $-1.930\times 10^{-3}$ ($\tau=0.50$), $-4.07\times 10^{-5}$ ($\tau=0.955$), $-5.20\times 10^{-6}$ ($\tau=0.966$), $+1.71\times 10^{-5}$ ($\tau=0.980$), and $+1.24\times 10^{-5}$ ($\tau=0.992$).
+
+At $\tau = 1.000$ ($\hat{\nu}=\infty$), the branch terminates at the exact fractional Stokes--Boussinesq limit Eq.~\eqref{eq:stokes_limit} (Table~\ref{tab:reg1}):
+\begin{equation}\label{eq:sb_lock}
+  c_l^{\mathrm{SB}} = 2.904630 \pm 2.22\times 10^{-5}, \qquad \alpha_{\mathrm{SB}} = 0.172139 \pm 1.31\times 10^{-6},
+\end{equation}
+with core off-grid PDE residual $2.11\times 10^{-8}$ on $(80, 56)$ and slow-manifold spectrum $M_{\mathrm{phys}} = 0$ ($\lambda_{\mathrm{bulk}} = -0.3363 \pm 0.1186 i$ on $64\times 48$). Fifty-digit Arb ball arithmetic certifies the positive bistable gap
+\begin{equation}\label{eq:bistable_gap}
+  \Delta\alpha_{\mathrm{bistable}} := \alpha_{\max}^{\mathrm{Reg\,I}} - \alpha_{\mathrm{SB}} = (5.622 \pm 0.891)\times 10^{-6} \in [4.730\times 10^{-6},\, 6.513\times 10^{-6}] > 0.
+\end{equation}
+
+\begin{table}[!htbp]\centering
+\caption{Multi-grid lock of the $\tau = 1.000$ fractional Stokes--Boussinesq limit and representative $(80, 56, L_r=20)$ Regime~I states.}\label{tab:reg1}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Grid / State} & \textbf{$\tau$} & \textbf{$c_l$} & \textbf{$\alpha=1/(2c_l)$} & \textbf{$\|F\|_\infty$} & \textbf{Rel.\ Curl-Free} & \textbf{Core Off-Grid PDE} & \textbf{$\lambda_{\mathrm{dil}}$ / $M_{\mathrm{phys}}$} \\
+\midrule
+$(48, 32, L_{20})$ SB & $1.000$ & $2.90403246$ & $0.17217438$ & $6.99\times 10^{-14}$ & $4.97\times 10^{-4}$ & $1.78\times 10^{-4}$ & $M_{\mathrm{phys}}=0$ \\
+$(64, 48, L_{16})$ SB & $1.000$ & $2.90459375$ & $0.17214111$ & $2.30\times 10^{-13}$ & $3.25\times 10^{-5}$ & $6.69\times 10^{-6}$ & --- \\
+$(64, 48, L_{20})$ SB & $1.000$ & $2.90465223$ & $0.17213765$ & $1.89\times 10^{-13}$ & $1.45\times 10^{-5}$ & $3.68\times 10^{-6}$ & $M_{\mathrm{phys}}=0$ \\
+$(80, 56, L_{20})$ SB & $1.000$ & $2.90463007$ & $0.17213896$ & $3.71\times 10^{-13}$ & $2.06\times 10^{-6}$ & $2.11\times 10^{-8}$ & --- \\
+$(80, 56)$ Euler & $0.000$ & $2.92056133$ & $0.17119997$ & $3.33\times 10^{-13}$ & $4.35\times 10^{-6}$ & $3.77\times 10^{-7}$ & $-9.75\times 10^{-6}$ / $0$ \\
+$(80, 56)$ Viscous & $0.500$ & $2.91174082$ & $0.17171858$ & $3.97\times 10^{-13}$ & $4.52\times 10^{-6}$ & $8.13\times 10^{-8}$ & $-1.93\times 10^{-3}$ / $0$ \\
+$(80, 56)$ Fold $\tau_*$ & $0.966022$ & $2.90453522$ & $0.17214458$ & $\le 3.97\times 10^{-13}$ & $\approx 5.0\times 10^{-6}$ & --- & $-5.20\times 10^{-6}\to +1.71\times 10^{-5}$ \\
+$(80, 56)$ Upper & $0.992$ & $2.90458989$ & $0.17214134$ & $2.62\times 10^{-13}$ & $5.49\times 10^{-6}$ & $8.96\times 10^{-8}$ & $+1.24\times 10^{-5}$ / $1$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig01_regime1_corridor}
+\caption{Regime~I ($\kappa=0$, wall-Neumann $\Omega$) open-corridor continuation across $(48, 32, L_r=20)$ and $(64, 48, L_r\in\{16, 20\})$: (a) supercritical entry ($\alpha'(0^+) = +9.31\times 10^{-4}$) and saddle-node fold ceiling $\alpha_{\max} = 0.172144$ ($\hat{\nu}=28.5$) with fold zoom inset ($\tau\ge 0.90$); (b) normalized $O(1)$ field norms, wall slope $\|\partial_\phi\Omega|_{\phi=0}\|_\infty$, residual gate $\|F\|_\infty < 10^{-12}$, and relative curl-free error on $(64, 48)$; (c) dilation-mode shift $\lambda_{\mathrm{dil}}(\tau)-\lambda_{\mathrm{dil}}(0)$, physical Morse index, and damped bulk spectrum inset; (d) $(64, 48)$ wall vorticity profile deformation $\Omega(r, 0)$ from Euler to Stokes ($\hat{\nu}=124.0$) with angular inset at $r=1.96$.}\label{fig:1}
+\end{figure}
+
+Independent physical-space 2D IMEX ARS(2,2,2) evolution at $\tau = 0.50$ ($\nu_{\mathrm{phys}}=1$, $T^*=1$, $t\in[0, 0.02]$) confirms exact self-similar blowup (Table~\ref{tab:imex2d} and Figure~\ref{fig:2}(c)). On $(64, 48)$ at $\Delta t = 10^{-4}$, interpolated relative $L^\infty$ errors reach $2.533\times 10^{-8}$ ($\omega$), $3.186\times 10^{-8}$ ($\xi$), and $3.103\times 10^{-8}$ ($h$). Uninterpolated nodal maximum tracking yields a slightly larger $1.19\times 10^{-3}$ offset on $(64, 48)$ (down $1.59\times$ from $1.89\times 10^{-3}$ on $48\times 32$) solely from $O((\Delta r_{\mathrm{peak}})^2)$ stationary-node sampling lag as the contracting peak passes between fixed radial nodes.
+
+\begin{table}[!htbp]\centering
+\caption{Physical-space 2D IMEX ARS(2,2,2) blowup verification at $\tau=0.50$, $\nu_{\mathrm{phys}}=1$, $T^*=1$, $t\in[0, 0.02]$.}\label{tab:imex2d}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Grid ($L_r = 20$)} & \textbf{$\Delta t$} & \textbf{Rel.\ Err.\ $\omega(0.02)$} & \textbf{Rel.\ Err.\ $\xi(0.02)$} & \textbf{Rel.\ Err.\ $h(0.02)$} \\
+\midrule
+$(48, 32)$, $\alpha = 0.1717249$ & $4\times 10^{-4}$ & $4.694\times 10^{-8}$ & $6.198\times 10^{-8}$ & $1.647\times 10^{-7}$ \\
+$(48, 32)$, $\alpha = 0.1717249$ & $2\times 10^{-4}$ & $3.581\times 10^{-8}$ & $4.359\times 10^{-8}$ & $1.367\times 10^{-7}$ \\
+$(48, 32)$, $\alpha = 0.1717249$ & $1\times 10^{-4}$ & $3.303\times 10^{-8}$ & $3.940\times 10^{-8}$ & $1.297\times 10^{-7}$ \\
+$(64, 48)$, $\alpha = 0.1717204$ & $4\times 10^{-4}$ & $4.090\times 10^{-8}$ & $5.852\times 10^{-8}$ & $6.481\times 10^{-8}$ \\
+$(64, 48)$, $\alpha = 0.1717204$ & $2\times 10^{-4}$ & $2.746\times 10^{-8}$ & $3.719\times 10^{-8}$ & $3.778\times 10^{-8}$ \\
+$(64, 48)$, $\alpha = 0.1717204$ & $1\times 10^{-4}$ & $2.533\times 10^{-8}$ & $3.186\times 10^{-8}$ & $3.103\times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig02_regime1_stokes_imex_and_thermal}
+\caption{Regime~I fold and $\tau=1$ Stokes--Boussinesq limit versus Regime~II thermal branches: (a) $\alpha(\tau_{\mathrm{eff}})$ comparing Regime~I against Regime~II-A ($\mathrm{Pr}=1$, $\nu=0$) subcritical descent; (b) $(80, 56)$ sign flip of $\lambda_{\mathrm{dil}}(\tau)$ across $\tau_*=0.9660$ with damped bulk spectrum inset; (c) physical-space 2D IMEX ARS(2,2,2) blowup verification over $t\in[0, 0.02]$ ($\Delta t = 10^{-4}$) with amplitude-ratio inset; (d) Regime~II-A near-wall gradient $H(r_{\mathrm{pk}}, \phi)$ ($\phi^{2\alpha}$ layer) and inset Regime~II-B wall-spike scaling $\phi_1^{-0.329}$ vs.\ $\phi_1^{-0.342}$.}\label{fig:2}
+\end{figure}
+
+\subsection{Bistable Window Separatrix Dynamics}\label{sec:3.3}
+Inside the bistable window on $(48, 32, L_r=20)$ ($\tau_* = 0.973348$, $\alpha_{\max} = 0.17215361$, $\alpha(0.992) = 0.17215214$), fixing the fractional order strictly inside the window at $\alpha_{\mathrm{bi}} = 0.17215295$ ($c_l^* = 2.90439399$) locks both coexisting viscous equilibria in the exact two-constraint gauge ($r_{\mathrm{ref}} = 2.0301$, $C_2 = 0.707571$, Eq.~\eqref{eq:tau_ode}):
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Upper-branch saddle $U_{\mathrm{upper}}$:} $\tau_{\mathrm{eff}} = 0.98570561$, $\|G\|_\infty = 1.85\times 10^{-13}$, dense Jacobian verification $1.59\times 10^{-15}$, $M_{\mathrm{phys}} = 1$, unique unstable real eigenvalue $\lambda_{\mathrm{dil}} = +2.22203\times 10^{-5}$ (eigenvector residual $6.86\times 10^{-13}$), bulk pair $-0.21804 \pm 0.21715 i$.
+  \item \textbf{Lower-branch attractor $U_{\mathrm{lower}}$:} $\tau_{\mathrm{eff}} = 0.94412421$ (rescaled from $0.96100740$ via exact discrete radial rescaling $b = 0.997514$ to enforce $p_2(\Omega)=C_2$), $\|G\|_\infty = 6.87\times 10^{-14}$, Jacobian verification $1.61\times 10^{-15}$, $M_{\mathrm{phys}} = 0$, slowest physical mode $\lambda_{\mathrm{slow}} = -7.88580\times 10^{-5}$, bulk pair $-0.21746 \pm 0.21813 i$, separation $\|U_{\mathrm{upper}} - U_{\mathrm{lower}}\|_\infty = 4.130\times 10^{-2}$.
+\end{itemize}
+Table~\ref{tab:separatrix} and Figure~\ref{fig:3}(a)--(b) summarize six unregularized Modified-Newton SDIRK2 dynamic-rescaling trajectories initialized at $U_{\mathrm{upper}} + \varepsilon v_{\mathrm{dil}}$ ($\varepsilon \in \{-10^{-3}, -5\times 10^{-4}, 0, +5\times 10^{-4}, +10^{-3}\}$) plus a control run from $U_{\mathrm{lower}} + 10^{-3} v_{\mathrm{dil}}$. Both negative perturbations relax cleanly to $U_{\mathrm{lower}}$ ($\|U - U_{\mathrm{lower}}\|_\infty \le 4.42\times 10^{-6}$, $\tau_{\mathrm{eff}} = 0.944129$), matching the control run, while both positive perturbations depart monotonically away from $U_{\mathrm{lower}}$ toward the overdamped limit $\tau_{\mathrm{eff}} > 0.9980$. The unperturbed saddle stays stationary at $\tau_{\mathrm{eff}} = 0.985706$ through $s = 1.35\times 10^6$ ($346$ steps). Short-window cross-verification against independent explicit-convection IMEX ARS(2,2,2) ($s_{\mathrm{end}}=0.04$) gives errors $4.83\times 10^{-12}$ ($\Delta t=5\times 10^{-4}$) and $1.66\times 10^{-12}$ ($\Delta t=2.5\times 10^{-4}$, order ratio $2.91$). Full-trajectory step-halving ($\Delta t$ vs.\ $\Delta t/2$ at $s = 240{,}020.3$ on $\varepsilon = -10^{-3}$) agrees to relative $L^\infty$ error $9.16\times 10^{-8}$ and $|\Delta\tau_{\mathrm{eff}}| = 8.74\times 10^{-8}$, establishing that the $M_{\mathrm{phys}}=1$ upper branch organizes the codimension-1 basin boundary of the bistable window.
+
+\begin{table}[!htbp]\centering
+\caption{Exact two-constraint dynamic-rescaling SDIRK2 trajectories across the Regime~I bistable separatrix at fixed $\alpha_{\mathrm{bi}} = 0.17215295$ ($48\times 32$, $L_r=20$).}\label{tab:separatrix}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccl}
+\toprule
+\textbf{Initial State} & \textbf{Steps} & \textbf{Final $s$} & \textbf{Final $\tau_{\mathrm{eff}}$} & \textbf{$\|U - U_{\mathrm{low}}\|_\infty$} & \textbf{$\|U - U_{\mathrm{up}}\|_\infty$} & \textbf{Outcome} \\
+\midrule
+$U_{\mathrm{upper}} - 10^{-3} v_{\mathrm{dil}}$ & $79$ & $240{,}020.3$ & $0.944129$ & $4.35\times 10^{-6}$ & $4.13\times 10^{-2}$ & Relaxed to $U_{\mathrm{lower}}$ \\
+$U_{\mathrm{upper}} - 5\times 10^{-4} v_{\mathrm{dil}}$ & $87$ & $270{,}022.8$ & $0.944129$ & $4.42\times 10^{-6}$ & $4.13\times 10^{-2}$ & Relaxed to $U_{\mathrm{lower}}$ \\
+$U_{\mathrm{upper}}$ ($\varepsilon = 0$) & $346$ & $1{,}350{,}113.9$ & $0.985706$ & $4.13\times 10^{-2}$ & $0.00\times 10^0$ & Stationary on saddle \\
+$U_{\mathrm{upper}} + 5\times 10^{-4} v_{\mathrm{dil}}$ & $70$ & $210{,}017.7$ & $0.998042$ & $5.36\times 10^{-2}$ & $1.23\times 10^{-2}$ & Departed ($\tau\to 1$) \\
+$U_{\mathrm{upper}} + 10^{-3} v_{\mathrm{dil}}$ & $62$ & $180{,}015.2$ & $0.998140$ & $5.37\times 10^{-2}$ & $1.24\times 10^{-2}$ & Departed ($\tau\to 1$) \\
+$U_{\mathrm{lower}} + 10^{-3} v_{\mathrm{dil}}$ (control) & $38$ & $90{,}007.6$ & $0.944125$ & $8.43\times 10^{-7}$ & $4.13\times 10^{-2}$ & Relaxed to $U_{\mathrm{lower}}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig03_bistable_separatrix_and_adaptive_regime2a}
+\caption{Regime~I bistable separatrix dynamics ($48\times 32$, $\alpha_{\mathrm{bi}} = 0.172153$) and Regime~II-A adaptive-$L_r$ refinement closure ($\beta=2.0$, $\hat{\kappa}\in[0, 10]$): (a) effective dissipation $\tau_{\mathrm{eff}}(s)$ separating relaxation to $U_{\mathrm{lower}}$ ($\varepsilon<0$ and control) from departure toward $\tau\to 1$ ($\varepsilon>0$); (b) distance $\|U(s)-U_{\mathrm{lower}}\|_\infty$ with step-halving agreement ($9.16\times 10^{-8}$) and IMEX ARS(2,2,2) order ratio ($2.91$); (c) adaptive-$L_r$ $\alpha(\hat{\kappa})$ curves on $(48, 32)$ and $(64, 48)$ marking handoffs $L_r: 20\to 40\to 80\to 120$ and showing the $43\times$ collapse of the $\mathrm{Pr}=1$ rebound; (d) scaled interior off-grid PDE residual ($\phi\ge 0.08$) and adaptive $L_r(\hat{\kappa})$ staircase.}\label{fig:3}
+\end{figure}
+
+\subsection{Regime II-A: Insulated Thermal Edge-State Branch and \texorpdfstring{$\phi^{2\alpha}$}{phi^{2alpha}} Wall Layer}\label{sec:3.4}
+With an insulated wall ($H|_{y=0}=0$, Regime~II-A), fractional thermal diffusion reverses the bifurcation into \textbf{Outcome~0 (subcritical exit)} (Table~\ref{tab:reg2a} and Figure~\ref{fig:2}(a)). On $(64, 48, \gamma=1.8)$, the initial Fredholm slopes are $d\alpha/d\hat{\kappa}|_{0^+}^{\mathrm{Pr}=1} = -0.057827$ and $d\alpha/d\hat{\kappa}|_{0^+}^{\nu=0} = -0.058758$. Their difference $+9.30867\times 10^{-4}$ recovers Eq.~\eqref{eq:reg1_slope} with Fredholm additivity residual $|\Delta_{\mathrm{Fred}}| = 1.3355\times 10^{-12}$ (50-digit Arb enclosure $[-2.314\times 10^{-11}, +2.581\times 10^{-11}] \ni 0$). Along $\hat{\kappa} \in (0, 1.50]$, $\alpha$ drops monotonically to $0.1182470$ ($\mathrm{Pr}=1$) and $0.1171510$ ($\nu=0$), while $\lambda_{\mathrm{dil}} > 0$ ($+0.0168$ to $+0.3808$) and $\mathrm{Re}(\lambda_{\mathrm{bulk}}) \le -0.367$ identify a codimension-1 ($M_{\mathrm{phys}}=1$) edge-state branch.
+
+\begin{table}[!htbp]\centering
+\caption{Regime~II-A insulated thermal branches ($\hat{\kappa}\in[0, 1.50]$) on standard \texttt{direct\_kte\_sinh} grids, near-wall $\phi^{2\alpha}$ diagnostic, and interior ($\phi\ge 0.08$, $r\le 25$) off-grid error.}\label{tab:reg2a}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Branch ($\gamma$)} & \textbf{$d\alpha/d\hat{\kappa}|_{0^+}$} & \textbf{$\alpha(\hat{\kappa}=1.50)$} & \textbf{$\max\|F\|_\infty$} & \textbf{$M_{\mathrm{phys}}$} & \textbf{$\beta_{H,12}$ / $2\alpha$ ($\hat{\kappa}=1$)} & \textbf{Int.\ PDE / Curl-Free ($\hat{\kappa}=1$)} \\
+\midrule
+$(48, 32)$ $\mathrm{Pr}=1$ ($1.8$) & $-0.059362$ & $0.1182517$ & $5.69\times 10^{-13}$ & $1$ & $0.3787$ / $0.2617$ & $1.45\times 10^{-1}$ / $5.77\times 10^{-3}$ \\
+$(48, 32)$ $\mathrm{Pr}=1$ ($2.4$) & $-0.059304$ & $0.1182539$ & $4.90\times 10^{-13}$ & --- & $0.3791$ / $0.2617$ & $1.45\times 10^{-1}$ / $5.92\times 10^{-3}$ \\
+$(48, 32)$ $\nu=0$ ($1.8$) & $-0.060577$ & $0.1171639$ & $2.82\times 10^{-13}$ & $1$ & $0.3786$ / $0.2603$ & $8.40\times 10^{-2}$ / $5.73\times 10^{-3}$ \\
+$(64, 48)$ $\mathrm{Pr}=1$ ($1.8$) & $-0.057827$ & $0.1182470$ & $8.08\times 10^{-13}$ & $1$ & $0.3691$ / $0.2617$ & $8.44\times 10^{-2}$ / $3.32\times 10^{-3}$ \\
+$(64, 48)$ $\nu=0$ ($1.8$) & $-0.058758$ & $0.1171510$ & $7.07\times 10^{-13}$ & $1$ & $0.3691$ / $0.2603$ & $4.90\times 10^{-2}$ / $3.27\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Dirichlet fractional diffusion $(-\Delta_D)^\alpha H$ creates a non-analytic $\phi^{2\alpha}$ thermal boundary layer as $\phi\to 0^+$ (Figure~\ref{fig:2}(d) and Figure~\ref{fig:4}(d)), causing a $4\text{--}5\%$ Gibbs overshoot on standard Chebyshev grids. Outside the layer ($\phi\ge 0.08$, $r\le 25$), errors drop $1.70\times\text{--}2.96\times$ under refinement. Switching to the $\beta = 2.0$ power-graded angular map Eq.~\eqref{eq:graded_phi} with $P_{L^2, H}$ removes wall Gibbs overshoot ($H_2/H_3: 1.053 \to 0.887$) and lowers interior off-grid PDE error at $\hat{\kappa}=1.0$ by $19.4\times$ on $(48, 32)$ ($1.45\times 10^{-1} \to 7.47\times 10^{-3}$), reaching $4.93\times 10^{-3}$ ($\mathrm{Pr}=1$) and $2.87\times 10^{-3}$ ($\nu=0$) on $(64, 48)$ (Figure~\ref{fig:5}(c)). Over-grading to $\beta=4.0$ destabilizes the lock ($r_{\mathrm{pk}} = 1.17\times 10^5$, curl-free defect $3.22\times 10^6$).
+
+\subsection{Adaptive-\texorpdfstring{$L_r$}{Lr} Refinement Closure on \texorpdfstring{$(64, 48)$}{(64,48)}}\label{sec:3.5}
+On a fixed radial scale $L_r = 20$, graded $\beta=2.0$ continuation for $\mathrm{Pr}=1$ on $(64, 48)$ previously halted at $\hat{\kappa} = 3.125$ as $r_{\mathrm{pk}}$ drifted outward, leaving a shallow minimum near $\hat{\kappa}\approx 6$ seen on $(48, 32)$ unresolved (Figure~\ref{fig:5}(d)). Applying adaptive radial map scaling $L_r(\hat{\kappa})$ through three exact spectral Chebyshev handoffs ($20 \to 40 \to 80 \to 120$) closes all four branches ($\mathrm{Pr}=1$ and $\nu=0$ on both $48\times 32$ and $64\times 48$) cleanly to $\hat{\kappa} = 10.0$ (Table~\ref{tab:adaptive_lr} and Figure~\ref{fig:3}(c)--(d)).
+
+\begin{table}[!htbp]\centering
+\caption{Adaptive-$L_r$ ($20\to 40\to 80\to 120$) graded $\beta=2.0$ Regime~II-A closure across $\hat{\kappa}\in[0, 10.0]$.}\label{tab:adaptive_lr}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Branch} & \textbf{$\hat{\kappa}_{\max}$} & \textbf{$\alpha_{\min}$ ($\hat{\kappa}$)} & \textbf{$\alpha(10.0)$} & \textbf{Rebound} & \textbf{$r_{\mathrm{pk}}(10)$} & \textbf{Scaled Int.\ Res.\ (10)} & \textbf{Max $\|F\|_\infty$ / $\|F\|_\infty/(1+\hat{\kappa})$} \\
+\midrule
+$\mathrm{Pr}=1$, $48\times 32$ & $10.0$ & $0.094927$ ($6.0$) & $0.097279$ & $+2.35\times 10^{-3}$ & $60.9$ & $15.9$ & $1.81\times 10^{-12}$ / $1.81\times 10^{-13}$ \\
+$\mathrm{Pr}=1$, $64\times 48$ & $10.0$ & $0.090742$ ($9.0$) & $0.090797$ & $+5.48\times 10^{-5}$ & $72.1$ & $3.38$ & $4.20\times 10^{-12}$ / $4.28\times 10^{-13}$ \\
+$\nu=0$, $48\times 32$ & $10.0$ & $0.085035$ ($10.0$) & $0.085035$ & $0.00$ (mono.) & $4{,}522.6$ & $2.09$ & $2.34\times 10^{-13}$ / $8.16\times 10^{-14}$ \\
+$\nu=0$, $64\times 48$ & $10.0$ & $0.083996$ ($10.0$) & $0.083996$ & $0.00$ (mono.) & $2{,}507.1$ & $1.53$ & $5.57\times 10^{-13}$ / $2.88\times 10^{-13}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+On $\mathrm{Pr}=1$, grid refinement from $(48, 32)$ to $(64, 48)$ collapses the rebound above $\alpha_{\min}$ by $43\times$ (from $+2.35\times 10^{-3}$ at $\hat{\kappa}=6.0$ down to $+5.48\times 10^{-5}$ at $\hat{\kappa}=9.0$) and cuts the scaled interior residual at $\hat{\kappa}=10$ by $4.7\times$ ($15.9 \to 3.38$). Simultaneously, $\nu=0$ descends strictly monotonically to $\alpha(10.0) = 0.083996$ with maximum cross-grid difference $1.29\%$ across $\hat{\kappa}\in[0, 10]$. These adaptive-$L_r$ runs settle the shallow $\mathrm{Pr}=1$ minimum near $\hat{\kappa}\approx 6$ as a finite-resolution / fixed-$L_r$ artifact rather than a genuine physical fold. Transient spectral pairs crossing $\mathrm{Re}>0$ occur at isolated large-$\hat{\kappa}$ points ($\mathrm{Pr}=1$, $64\times 48$ at $\hat{\kappa}=6.0$: $+2.61\pm 6.74 i$; $\nu=0$, $64\times 48$ at $\hat{\kappa}=10.0$: $+0.125\pm 0.538 i$), while $\mathrm{Pr}=1$ at $\hat{\kappa}=2.0, 10.0$ and $\nu=0$ on $48\times 32$ at $\hat{\kappa}=6.0, 10.0$ show $M_{\mathrm{phys}}=0$.
+
+\subsection{Regime II-B: Isothermal Wall Obstruction}\label{sec:3.6}
+Under isothermal walls ($\theta|_{y=0}=0 \implies \Xi|_{y=0}=0$, Regime~II-B), the inviscid Euler base violates the Dirichlet condition ($\Xi_0|_{\phi=0} \ne 0$). Applying $(-\Delta_D)^\alpha$ to $\Xi_0$ generates a divergent wall spike $\|(-\Delta_D)^\alpha\Xi_0\|_\infty \propto \phi_1^{-0.3287}$ (Figure~\ref{fig:2}(d) inset), matching the theoretical boundary exponent $-2\alpha_0 = -0.3424$. Without regularization, continuation fails past $\hat{\kappa}=0.005$ ($64\times 48$) and $0.02$ ($48\times 32$) with curl-free violation $36.6\text{--}41.8$.
+
+\section{Singular-Weighted \texorpdfstring{$L^2_w$}{L2w} Resolvent Collapse and Direct Two-Inverse Core Bounds}\label{sec:4}
+In unweighted $\ell^2$, the symmetry-projected 2D Euler operator $L_\perp$ exhibits severe origin-driven nonnormal amplification: $\|L_\perp^{-1}\|_2 = \sigma_1^{-1}$ grows from $8{,}528.8$ ($32\times 24$) to $350{,}986.7$ ($80\times 56$), leaving the full continuous core budget open ($\eta_{\mathrm{cont,core}}^{\mathrm{full}} = 1.363 > 1$) despite $\eta_{\mathrm{disc},\ell^2} = 1.38\times 10^{-4}$ and bulk core contraction $2.18\times 10^{-5}$. A 15-candidate radial weight sweep (Supplementary Table~S3) shows that vanishing-origin weights ($w(r)\sim r^q$) degrade $\|L_w^{-1}\|_2$ to $10^7\text{--}10^{11}$, whereas the two-sided singular Chen--Hou weight Eq.~\eqref{eq:weight} cuts $\|L_w^{-1}\|_2$ on $(80, 56)$ Euler by $32.4\times$ ($350{,}986.7 \to 10{,}843.9$), lowers $\sigma_2^{-1}$ from $99.82$ to $31.84$, and reduces $C_{\mathrm{NL},w}$ by $21.5\times$ ($2.5756 \to 0.1199$; Figure~\ref{fig:4}(a)). On $(64, 48)$ Euler, $M_{0,w}$ drops from $185{,}012$ to $8{,}019$ and $\mathcal{K}_w$ from $3{,}876$ to $156.6$.
+
+With this singular weight, the non-bulk-truncated single-inverse core CAP product Eq.~\eqref{eq:twoinv} closes below unity in both norms: $\eta_{w,\infty}^{\mathrm{full}} = 0.04154$ and $\eta_{w,\ell^2}^{\mathrm{full}} = 0.3886$ on $(80, 56)$ Euler, and $\eta_{w,\infty}^{\mathrm{full}} = 0.06936$ and $\eta_{w,\ell^2}^{\mathrm{full}} = 0.8241$ on $(64, 48)$ Viscous $\tau=0.50$ (Figure~\ref{fig:4}(b)). All universal constants and bistable window separations are enclosed in 50-digit \texttt{python-flint} Arb arithmetic (Figure~\ref{fig:4}(c)).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig04_weighted_resolvent_and_arb}
+\caption{Singular-weighted $L^2_w$ resolvent collapse, 50-digit Arb enclosures, and Regime~II-A wall layer: (a) unweighted $\ell^2$ vs.\ singular-weighted $L^2_w$ reciprocal singular values $\sigma_1^{-1}$ and $\sigma_2^{-1}$ across $(32, 24)\to(80, 56)$; (b) full non-bulk-truncated single-inverse core CAP product $\eta_{\mathrm{cont,core},w}^{\mathrm{full}}$ crossing below unity; (c) 50-digit Arb separation certifying $\Delta\alpha_{\mathrm{bistable}} = (5.622\pm 0.891)\times 10^{-6} > 0$; (d) Regime~II-A log-log $|H(r_{\mathrm{pk}}, \phi)|$ vs.\ $\phi^{2\alpha}$ and inset interior error reduction from $(48, 32)$ to $(64, 48)$.}\label{fig:4}
+\end{figure}
+
+Replacing crude two-inverse norm products $\kappa_{\mathrm{crude}} = 2\varepsilon_{\mathrm{cont},w} B_w^2 C_{\mathrm{NL},w}$ ($1.33\times 10^3\text{--}1.16\times 10^7$) with direct FGMRES evaluation of $Y_0^{\mathrm{dir}}$ and $Z_2^{\mathrm{dir}}$ (Eq.~\eqref{eq:twoinv}) eliminates the nonnormal alignment penalty, reducing $\kappa_{\mathrm{dir}}$ by $6.27\times 10^3\times$ to $1.26\times 10^6\times$ (Table~\ref{tab:twoinv} and Figure~\ref{fig:5}(a)--(b)). A singular-exponent $q$-sweep ($q\in\{0.50, 0.75, 1.00\}$, Supplementary Table~S4) remains strictly contractive throughout ($\kappa_{\mathrm{dir}} = 0.1040, 0.1160, 0.0743$ on $64\times 48$ Euler). On $(96, 68)$, all three regimes close cleanly: Euler achieves $\kappa_{\mathrm{dir}} = 2.175\times 10^{-3}$, Viscous $\tau=0.50$ achieves $1.329\times 10^{-3}$, and Stokes--Boussinesq $\tau=1.0$ achieves $5.528\times 10^{-2}$.
+
+\begin{table}[!htbp]\centering
+\caption{Direct two-inverse core ($r\le 25$) CAP ladder from $(48, 32)$ to $(96, 68)$ with 50-digit Arb enclosures.}\label{tab:twoinv}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Regime \& Grid} & \textbf{$c_l$} & \textbf{$B_w$} & \textbf{$Y_0^{\mathrm{dir}}$} & \textbf{$Z_2^{\mathrm{dir}}$} & \textbf{$\kappa_{\mathrm{dir}}$} & \textbf{$\kappa_{\mathrm{crude}}/\kappa_{\mathrm{dir}}$} & \textbf{Arb $[r_-, r_+]$} \\
+\midrule
+Euler $(48, 32, L_{20})$ & $2.92030452$ & $4{,}953.55$ & $5.985\times 10^{-3}$ & $22.604$ & $0.27055$ & $2.21\times 10^4\times$ & $[6.456\times 10^{-3},\; 0.08203]$ \\
+Euler $(64, 48, L_{20})$ & $2.92061463$ & $8{,}019.20$ & $2.363\times 10^{-3}$ & $24.541$ & $0.11596$ & $3.30\times 10^4\times$ & $[2.435\times 10^{-3},\; 0.07906]$ \\
+Euler $(80, 56, L_{20})$ & $2.92056133$ & $10{,}843.87$ & $3.715\times 10^{-4}$ & $27.769$ & $0.02063$ & $1.02\times 10^5\times$ & $[3.735\times 10^{-4},\; 0.07165]$ \\
+Euler $(96, 68, L_{20})$ & $2.92056082$ & $14{,}341.55$ & $8.527\times 10^{-5}$ & $12.756$ & $0.002175$ & $8.72\times 10^5\times$ & $[8.532\times 10^{-5},\; 0.15670]$ \\
+Viscous $(48, 32, L_{20})$ & $2.91163403$ & $2{,}498.70$ & $9.238\times 10^{-3}$ & $14.424$ & $0.26648$ & $6.27\times 10^3\times$ & $[9.952\times 10^{-3},\; 0.12871]$ \\
+Viscous $(64, 48, L_{20})$ & $2.91170962$ & $4{,}131.15$ & $1.927\times 10^{-3}$ & $15.806$ & $0.06092$ & $2.79\times 10^4\times$ & $[1.957\times 10^{-3},\; 0.12458]$ \\
+Viscous $(80, 56, L_{20})$ & $2.91168150$ & $5{,}599.73$ & $3.109\times 10^{-4}$ & $17.913$ & $0.01114$ & $1.20\times 10^5\times$ & $[3.118\times 10^{-4},\; 0.11134]$ \\
+Viscous $(96, 68, L_{20})$ & $2.91168110$ & $7{,}423.49$ & $7.459\times 10^{-5}$ & $8.906$ & $0.001329$ & $1.22\times 10^6\times$ & $[7.462\times 10^{-5},\; 0.22450]$ \\
+Stokes $(48, 32, L_{20})$ & $2.90403246$ & $6{,}023.14$ & $0.4571$ & $21.560$ & $19.709$ & $5.87\times 10^5\times$ & Unclosed ($\kappa>1$) \\
+Stokes $(64, 48, L_{20})$ & $2.90465223$ & $11{,}582.27$ & $2.115\times 10^{-2}$ & $35.864$ & $1.5170$ & $9.50\times 10^5\times$ & Unclosed ($\kappa>1$) \\
+Stokes $(80, 56, L_{20})$ & $2.90463007$ & $20{,}098.46$ & $1.419\times 10^{-2}$* & $48.639$ & $1.3805$* & $3.24\times 10^4\times$ & Midpoint closed ($0.0520$) \\
+Stokes $(96, 68, L_{20})$ & $2.90462951$ & $32{,}244.08$ & $5.973\times 10^{-4}$ & $46.275$ & $0.05528$ & $1.26\times 10^6\times$ & $[6.058\times 10^{-4},\; 0.04261]$ \\
+\bottomrule
+\end{tabular}
+}
+\vspace{2pt}\begin{minipage}{0.98\textwidth}\footnotesize\textit{*On $(80,56)$ Stokes--Boussinesq, $\kappa_{\mathrm{mid}} = 0.05197 < 1$ closes while fine-grid core embedding yields $\kappa_{\mathrm{dir}} = 1.3805$; on $(96,68)$, $Y_0^{\mathrm{dir}} = Y_0^{\mathrm{mid}}$. Because $Z_2^{\mathrm{dir}}$ probes finite direction sets ($15\text{--}24$ probes per grid), Table~\ref{tab:twoinv} is a finite-dimensional core contraction diagnostic rather than an unconditional infinite-dimensional PDE proof.}\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig05_direct_twoinv_96x68_cap}
+\caption{Direct two-inverse 2D CAP closure and fixed-$L_r$ graded Regime~II-A diagnostics: (a) $\kappa_{\mathrm{dir}} = 2 Y_0^{\mathrm{dir}} Z_2^{\mathrm{dir}}$ vs.\ crude $B_w^2$ bound across $48\times 32\to 96\times 68$; (b) $Z_2^{\mathrm{dir}}$ vs.\ $B_w C_{\mathrm{NL},w}$ with inset $(64, 48)$ Euler $q$-sweep; (c) Regime~II-A ($\mathrm{Pr}=1$, $\hat{\kappa}=1.0$, $48\times 32$) wall vs.\ interior off-grid error across ungraded KTE+$\sinh$ and graded $\beta\in\{2, 3, 4\}$; (d) fixed-$L_r=20$ graded $\beta^*=2.0$ large-$\hat{\kappa}$ continuation (subsequently closed to $\hat{\kappa}=10$ on $64\times 48$ via adaptive $L_r$ in Figure~\ref{fig:3}(c)--(d)).}\label{fig:5}
+\end{figure}
+
+\section{3D Axisymmetric Contrast: Free Space vs.\ Solid Cylindrical Wall}\label{sec:5}
+\subsection{3D Axisymmetric Free-Space Subcorridor (\texorpdfstring{$\alpha\in[0.10, 0.35]$}{alpha in [0.10,0.35]})}\label{sec:5.1}
+An initial high-$\alpha$ survey ($\tau_{\mathrm{end}}=3.0$) placed the viscosity-balance crossover inside $\alpha_* \in (0.25, 0.40)$ with $0/12$ nontrivial classical deflated JFNK roots (smallest relative $L^2$ residual $0.9280$). Extending dynamic rescaling to $\tau_{\mathrm{end}}=6.0$ ($\Delta\tau=0.003$, $\nu_0=0.05$, $N=48$, $L=2.0$) across four initial-data families (Table~\ref{tab:3dfree} and Figure~\ref{fig:6}; Poisson residual $\le 3.033\times 10^{-13}$, cross-grid $\tilde{\nu}(6)/\nu_0$ discrepancy $\le 1.343\times 10^{-3}$) reveals family-dependent $\alpha_*$ crossovers together with universal core broadening ($\delta/R_{\mathrm{peak}}$ grows $2.27\times\text{--}8.02\times$ even at $\nu_0 = 0$). Thirty-six additional Farrell-deflated JFNK searches over $\alpha \in \{0.15, 0.20, 0.25\}$ yield $0/36$ roots ($0/48$ combined; smallest relative $L^2$ residual $4.177$, smallest $\|F\|_\infty = 0.1818$).
+
+\begin{table}[!htbp]\centering
+\caption{3D axisymmetric free-space subcorridor summary ($\tau_{\mathrm{end}}=6.0$, $N=48$, $L=2.0$, $\nu_0=0.05$).}\label{tab:3dfree}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Initial-Data Family} & \textbf{$\tilde{\nu}(6)/\nu_0$ ($\alpha=0.10\to 0.35$)} & \textbf{$\alpha_*$ ($\tilde{\nu}/\nu_0=1$)} & \textbf{Check ($N=32$/$L=2.5$)} & \textbf{$\delta/R_{\mathrm{peak}}$ ($0\to 6$)} & \textbf{Broadening Factor} \\
+\midrule
+\texttt{ring\_localized} & $0.6325 \to 1.1201$ & $0.3080$ & $0.3080$ / --- & $0.3418 \to 1.20\text{--}1.24$ & $3.51\times\text{--}3.66\times$ \\
+\texttt{hou\_sharp\_ring} & $0.6247 \to 1.1357$ & $0.3068$ & $0.3070$ / $0.3069$ & $0.3418 \to 1.11\text{--}1.21$ & $3.23\times\text{--}3.53\times$ \\
+\texttt{opposing\_swirl\_dipole} & $1.3346 \to 8.7928$ & None ($<0.10$) & None / --- & $0.5109 \to 1.66\text{--}4.10$ & $3.10\times\text{--}8.02\times$ \\
+\texttt{elgindi\_angular} & $0.8207 \to 1.7424$ & $0.1810$ & $0.1813$ / $0.1811$ & $0.3289 \to 0.75\text{--}0.86$ & $2.27\times\text{--}2.61\times$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig06_3d_freespace_subcorridor}
+\caption{3D axisymmetric free-space subcorridor ($\alpha\in[0.10, 0.35]$, $\tau_{\mathrm{end}}=6.0$) and deflated JFNK scan: (a) $\tilde{\nu}(6)/\nu_0$ versus $\alpha$ on $N=48$ (solid) and $N=32$ (open); (b) monotonic core broadening $\delta/R_{\mathrm{peak}}$ at $\alpha=0.20$ and Euler ($\nu_0=0$); (c) self-similar indicator $2\alpha c_l(\tau) - c_u(\tau)$; (d) nontrivial residuals for all $36$ deflated JFNK searches ($0/36$ roots below $10^{-12}$).}\label{fig:6}
+\end{figure}
+
+\subsection{3D Cylindrical-Wall Curvature Homotopy and Solid-Cylinder IMEX Test}\label{sec:5.2}
+Turning on finite cylindrical-wall curvature $\varepsilon = \ell/R_{\mathrm{cyl}} \in [0, 0.025]$ in Eq.~\eqref{eq:cyl_bs} ($R_{\mathrm{dom}}=20$, $\hat{r}_{\min}\ge 0.50$; $\|F\|_\infty \le 8.96\times 10^{-13}$, $\Delta\alpha_{40\to 48} \le 3.19\times 10^{-4}$) acts with opposite sign on convective branches versus the overdamped Stokes--Boussinesq limit (Table~\ref{tab:3dcyl} and Figure~\ref{fig:7}(a)--(b)):
+\begin{equation}\label{eq:curv_slopes}
+  \left.\frac{d\alpha_{\mathrm{Eul}}}{d\varepsilon}\right|_{0^+} = -0.4327\; (-0.4429), \quad
+  \left.\frac{d\alpha_{\mathrm{visc}}}{d\varepsilon}\right|_{0^+} = -0.4448\; (-0.4500),
+\end{equation}
+and $d\alpha_{\mathrm{SB}}/d\varepsilon|_{0^+} = +0.2299\; (+0.2383)$,
+with $(48, 36)$ values in parentheses. Consequently, the global ceiling $\alpha_{\max}(\varepsilon) = \max_{\tau\in[0,1]}\alpha(\tau;\varepsilon)$ transfers from the interior fold ($\varepsilon=0$, $\tau_*=0.264$) onto the $\tau=1$ Stokes--Boussinesq endpoint for all $\varepsilon \ge 0.010$. Outer-cutoff sweeps across $R_{\mathrm{dom}}\in\{15, 20, 30\}$ confirm matched-asymptotic tail coupling $|dc_l/d\varepsilon|_0| \propto R_{\mathrm{dom}}^{0.5569}$ (Figure~\ref{fig:7}(c)), close to the theoretical $1 - 1/c_l = 0.6576$.
+
+Paired $64\times 64$ physical-space solid-cylinder ($r\in[0, 1]$) 3D IMEX ARS(2,2,2) integrations over $t\in[0, 0.12\,T_0]$ ($\Delta t = 5\times 10^{-4}\,T_0$, divergence $\le 8.58\times 10^{-5}$; Table~\ref{tab:3dcyl} Part~B and Figure~\ref{fig:7}(d)) closely track the 2D flat-wall blowup law at $\varepsilon_0 = 0.02$ and confirm smooth linear $O(\varepsilon_0)$ core ($\rho\le 3$) $L^2$ deviation ratios $\mathrm{Dev}(0.04)/\mathrm{Dev}(0.02) = 2.142$ (viscous) and $2.152$ (Euler). Spatial refinement ($48^2\to 64^2$) shifts the core deviation by $1.084\times 10^{-4}$, and halving $\Delta t$ alters the amplitude ratio by $5.224\times 10^{-9}$.
+
+\begin{table}[!htbp]\centering
+\caption{3D cylindrical-wall curvature homotopy ($40\times 32$, $R_{\mathrm{dom}}=20$) and paired $64\times 64$ solid-cylinder IMEX deviations ($t = 0.12\,T_0$).}\label{tab:3dcyl}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Part A: Curvature ($\varepsilon$)} & \textbf{$\alpha_{\mathrm{Eul}}$ ($\tau=0$)} & \textbf{$\alpha_{\mathrm{visc}}$ ($\tau=0.50$)} & \textbf{$\alpha_{\mathrm{SB}}$ ($\tau=1$)} & \textbf{$\alpha_{\max}(\varepsilon)$} & \textbf{Ceiling Location} \\
+\midrule
+$\varepsilon = 0.000$ & $0.16918$ & $0.16916$ & $0.16522$ & $0.16922$ & Interior fold ($\tau_*=0.264$) \\
+$\varepsilon = 0.005$ & $0.16689$ & $0.16680$ & $0.16642$ & $0.16689$ & Euler endpoint ($\tau=0$) \\
+$\varepsilon = 0.010$ & $0.16432$ & $0.16415$ & $0.16759$ & $0.16759$ & Stokes endpoint ($\tau=1$) \\
+$\varepsilon = 0.015$ & $0.16146$ & $0.16118$ & $0.16877$ & $0.16877$ & Stokes endpoint ($\tau=1$) \\
+$\varepsilon = 0.020$ & $0.15825$ & $0.15785$ & $0.17000$ & $0.17000$ & Stokes endpoint ($\tau=1$) \\
+$\varepsilon = 0.025$ & $0.15466$ & $0.15411$ & $0.17136$ & $0.17136$ & Stokes endpoint ($\tau=1$) \\
+\midrule
+\textbf{Part B: Solid-Cylinder IMEX} & \textbf{$\varepsilon_0$} & \textbf{3D Ratio} & \textbf{2D Ratio} & \textbf{Core $L^2$ Dev.} & \textbf{$\mathrm{Dev}(0.04)/\mathrm{Dev}(0.02)$} \\
+\midrule
+Viscous ($\alpha=0.1717$, $\nu=1$) & $0.02$ & $1.1171$ & $1.1168$ & $1.114\times 10^{-2}$ & --- \\
+Viscous ($\alpha=0.1717$, $\nu=1$) & $0.04$ & $1.1870$* & $1.1168$ & $2.387\times 10^{-2}$ & $2.142$ \\
+Euler ($\nu=0$) & $0.02$ & $1.1256$ & $1.1258$ & $5.946\times 10^{-3}$ & --- \\
+Euler ($\nu=0$) & $0.04$ & $1.1467$* & $1.1259$ & $1.280\times 10^{-2}$ & $2.152$ \\
+\bottomrule
+\end{tabular}
+}
+\vspace{2pt}\begin{minipage}{0.98\textwidth}\footnotesize\textit{*At $\varepsilon_0=0.04$, nodal maximum switching onto an adjacent collocation node shifts the discrete peak ratio above $(1-0.12)^{-1}=1.1364$; the integrated core $L^2$ deviation remains smooth and linear in $\varepsilon_0$.}\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig07_3d_cylindrical_wall_homotopy}
+\caption{3D cylindrical-wall curvature homotopy and physical solid-cylinder IMEX test: (a) opposing curvature responses of Euler, Viscous ($\tau=0.50$), and Stokes--Boussinesq branches over $\varepsilon\in[0, 0.025]$ ($R_{\mathrm{dom}}=20$, $(48, 36)$ open circles); (b) full $\alpha(\tau;\varepsilon)$ curves transferring the global ceiling to $\tau=1$ at $\varepsilon\ge 0.010$; (c) outer-cutoff scaling $|dc_l/d\varepsilon|_0|\propto R_{\mathrm{dom}}^{0.557}$ vs.\ $1-1/c_l = 0.658$; (d) $64\times 64$ solid-cylinder IMEX vorticity amplification ($t\le 0.12\,T_0$) and inset linear $O(\varepsilon_0)$ core $L^2$ deviation.}\label{fig:7}
+\end{figure}
+
+\section{Cross-Dimensional Synthesis, Limitations, and Conclusions}\label{sec:6}
+Table~\ref{tab:synth} synthesizes the verified outcomes across the 2D/3D regimes investigated here alongside a brief pointer to the companion 1D viscous gCLM repository.
+
+\begin{table}[!htbp]\centering
+\caption{Cross-dimensional synthesis across unforced ($\mathbf{f}\equiv 0$) hypodissipative fluid regimes.}\label{tab:synth}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{0.19\textwidth}p{0.14\textwidth}p{0.12\textwidth}p{0.14\textwidth}p{0.08\textwidth}p{0.25\textwidth}}
+\toprule
+\textbf{Model / Regime} & \textbf{Geometry / BC} & \textbf{Gate} & \textbf{Outcome} & \textbf{$M_{\mathrm{phys}}$} & \textbf{Key Verified Result} \\
+\midrule
+2D Regime~I ($\kappa=0$) & $\mathbb{R}^2_+$, $\partial_y\Omega|_0=0$ & $\le 3.97\times 10^{-13}$ & Interior fold & $0\to 1$ ($0$ at $\tau=1$) & $\alpha_{\max}=0.172145$, $\alpha_{\mathrm{SB}}=0.172139$, $\Delta\alpha=5.62\times 10^{-6}$, IMEX $2.53\times 10^{-8}$ \\
+2D Bistable Separatrix & $\mathbb{R}^2_+$, $\alpha_{\mathrm{bi}}=0.172153$ & $\le 1.85\times 10^{-13}$ & Basin boundary & $1$ / $0$ & $\pm v_{\mathrm{dil}}$ splits $U_{\mathrm{low}}$ vs.\ $\tau\to 1$; $\Delta t/2$: $9.16\times 10^{-8}$ \\
+2D Regime~II-A (adapt.\ $L_r$) & $\mathbb{R}^2_+$, $H|_0=0$, $\beta=2$ & $\le 5.6\times 10^{-13}$ ($\nu=0$) & Subcritical exit & $1$ (low $\hat{\kappa}$) & $\mathrm{Pr}=1$ rebound drops $43\times$ ($+5.48\times 10^{-5}$); $\nu=0\to 0.0840$ \\
+2D Regime~II-B ($\kappa>0$) & $\mathbb{R}^2_+$, $\Xi|_0=0$ & Fails $>0.005$ & Wall spike & --- & $\phi_1^{-0.3287}$ vs.\ $-2\alpha_0 = -0.3424$ \\
+2D Weighted $L^2_w$ CAP & $\mathbb{R}^2_+$, $96\times 68$ & $\le 9.66\times 10^{-13}$ & 2-inv.\ core close & --- & $\kappa_{\mathrm{dir}} = 2.18\times 10^{-3}$ (Eul), $1.33\times 10^{-3}$ (Visc), $5.53\times 10^{-2}$ (SB) \\
+3D Free Space & $\mathbb{R}^3$, no wall & $0/48$ roots & Broadening & --- & $\alpha_*$ family-dep.; $2.27\text{--}8.02\times$ broadening \\
+3D Cylindrical Wall & $r\in[0, R_{\mathrm{cyl}}]$ & $\le 8.96\times 10^{-13}$ & Ceiling to $\tau=1$ & --- & $d\alpha_{\mathrm{Eul}}/d\varepsilon|_0=-0.433$ vs.\ $+0.230$ (SB); $O(\varepsilon_0)$ dev. \\
+\textit{Companion: 1D gCLM} & $\mathbb{R}$, $B_\gamma$ \cite{Ozer2026ViscousGCLMRepo} & $\le 2.27\times 10^{-13}$ & Banach CAP & $0$ & Unconditional 64-digit Arb proof ($a\in\{0.25, 0.30\}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two core physical conclusions emerge. First, solid-wall anchoring and thermal boundary conditions govern hypodissipative blowup survival decisively: 3D free-space flows broaden even at $\alpha = 0.10$, whereas 2D half-plane momentum viscosity produces a narrow supercritical fold terminating at a stable $\tau=1$ Stokes--Boussinesq limit (with a resolved codimension-1 bistable separatrix), insulated thermal diffusion exits subcritically with no physical rebound at $\hat{\kappa}\sim 6$ under adaptive-$L_r$ refinement, and isothermal walls fail via a $\phi_1^{-0.33}$ incompatibility spike. Second, nonnormal resolvent amplification in 2D polar collocation arises primarily from unweighted near-origin rows; singular Chen--Hou $L^2_w$ weighting and direct FGMRES evaluation of $(Y_0^{\mathrm{dir}}, Z_2^{\mathrm{dir}})$ close two-inverse core contractions across all three 2D regimes on $96\times 68$.
+
+Key open directions remain: replacing finite-direction probing of $Z_2^{\mathrm{dir}}$ with an analytical weighted Sobolev bilinear estimate and rigorous $r>25$ tail enclosure to convert the 2D core diagnostics into unconditional infinite-dimensional PDE existence proofs; extending the 2D half-plane model from Neumann vorticity walls to physical no-slip/Robin walls; and coupling the curved 3D cylindrical near-wall polar grid directly to a global axis solver beyond $\varepsilon R_{\mathrm{dom}} < 1$. An auxiliary zero-\texttt{sorry} Lean~4 algebraic verification layer is detailed in Supplementary Section~S4.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Muhammed Mira\c{c} \"Ozer:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data and Code Availability}
+All classical solver modules, benchmark tests, machine-readable JSON/NPZ archives, figure scripts, and standalone Lean~4 verification files are publicly available at \url{https://github.com/muh-mirac-ozer/boussinesq-hypodissipative-singularities}. The companion 1D viscous gCLM repository is archived separately at \url{https://github.com/muh-mirac-ozer/viscous-gclm-banach-cap}.
+
+\section*{Funding}
+This research received no external grant funding.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,xurl}
+\usepackage{hyperref}
+\sloppy
+
+\signature{Muhammed Mira\c{c} \"Ozer\\
+Department of Aircraft Maintenance and Repair\\
+Faculty of Applied Sciences, \.{I}stanbul Ayd{\i}n University\\
+Istanbul 34295, Turkey\\
+E-mail: \href{mailto:mmiracozer@aydin.edu.tr}{mmiracozer@aydin.edu.tr}}
+
+\address{Muhammed Mira\c{c} \"Ozer\\
+Department of Aircraft Maintenance and Repair\\
+Faculty of Applied Sciences, \.{I}stanbul Ayd{\i}n University\\
+Istanbul 34295, Turkey}
+
+\begin{document}
+\begin{letter}{Editors\\
+\textit{Physica D: Nonlinear Phenomena}\\
+Elsevier}
+
+\opening{Dear Editors,}
+
+Please find enclosed my original research manuscript entitled ``Unregularized Polar Spectral Continuation, Weighted Resolvent Bounds, and Boundary-Driven Bifurcations in 2D/3D Hypodissipative Fluid Singularities'' for consideration for publication in \textit{Physica D: Nonlinear Phenomena} under the standard subscription (no-APC) publishing route.
+
+This work investigates how fractional momentum and thermal dissipation $(-\Delta)^\alpha$ and solid-boundary curvature deform unforced ($\mathbf{f} \equiv 0$) self-similar singularities across the two-dimensional (2D) Boussinesq half-plane and three-dimensional (3D) axisymmetric flows. All classical equilibria are locked to residual tolerance $\|F\|_\infty < 10^{-12}$ in IEEE-754 \texttt{float64}/\texttt{complex128} arithmetic with zero artificial viscosity, zero spectral filtering, and zero amplitude clipping, accompanied by 50-digit \texttt{python-flint} Arb interval enclosures and an auxiliary zero-\texttt{sorry} Lean 4 algebraic verification module.
+
+The manuscript presents five principal contributions:
+\begin{enumerate}
+  \item \textbf{Division-free polar fractional operator and continuation:} A row-scaled $L^2$-Galerkin Balakrishnan realization of $(-\Delta)^\alpha$ on polar half-plane sectors agrees with independent Bessel-$J_n$ Hankel quadratures to $1.05 \times 10^{-11}$ (Neumann $X$-odd, $80\times 64$) and $1.75 \times 10^{-12}$ (Neumann $X$-even), with exact complex-step sensitivity $\partial_\alpha (-\Delta)^\alpha$ accurate to $3.34 \times 10^{-13}$.
+  \item \textbf{2D momentum-only fold ceiling, Stokes--Boussinesq limit, and bistable separatrix dynamics:} Starting from the inviscid Euler root ($c_l^{\mathrm{Euler}} = 2.9205613 \pm 7.8\times 10^{-7}$, $\alpha_{\mathrm{inv}} = 0.1712000$), the momentum-only branch ($\kappa = 0$) folds at $\alpha_{\max} = 0.17214458$ ($\tau_* = 0.966022$, covering $1.1988\%$ of the open corridor $(0.171200, 0.25]$) and terminates at a stable $\tau = 1$ fractional Stokes--Boussinesq limit ($\alpha_{\mathrm{SB}} = 0.1721390 \pm 1.31\times 10^{-6}$). Independent physical-space 2D IMEX ARS(2,2,2) evolution reproduces exact self-similar blowup to $2.53 \times 10^{-8}$. Inside the Arb-certified bistable window ($\Delta\alpha = 5.622 \times 10^{-6}$), exact two-constraint dynamic-rescaling SDIRK2 integrations initialized from the $M_{\mathrm{phys}} = 1$ upper-branch saddle along $\pm v_{\mathrm{dil}}$ resolve the codimension-1 basin boundary separating relaxation to the $M_{\mathrm{phys}} = 0$ lower-branch attractor from departure toward $\tau \to 1$ (step-halving relative error $9.16 \times 10^{-8}$).
+  \item \textbf{Thermal boundary dichotomy and adaptive-$L_r$ closure:} Under insulated walls ($H|_{y=0}=0$), both $\mathrm{Pr}=1$ and $\nu=0$ branches exit subcritically ($M_{\mathrm{phys}}=1$) with a $\phi^{2\alpha}$ fractional boundary layer smoothed by $\beta = 2.0$ angular grading and $L^2(\mathrm{d}\phi)$ Galerkin projection ($19.4\times$ interior error reduction at $\hat{\kappa}=1$). Adaptive radial rescaling $L_r(\hat{\kappa}) \in [20, 120]$ on $(64, 48)$ closes continuation to $\hat{\kappa} = 10.0$ and reduces the spurious $\mathrm{Pr}=1$ rebound by $43\times$ (from $+2.35\times 10^{-3}$ to $+5.48\times 10^{-5}$), settling it as a finite-resolution artifact. Isothermal walls ($\Xi|_{y=0}=0$) fail via a $\phi_1^{-0.3287}$ wall spike.
+  \item \textbf{Singular-weighted $L^2_w$ resolvent collapse and direct two-inverse core bounds:} Two-sided singular Chen--Hou radial weighting lowers the $(80, 56)$ inverse norm by $32.4\times$ ($350{,}987 \to 10{,}844$). Direct FGMRES evaluation of $Y_0^{\mathrm{dir}}$ and $Z_2^{\mathrm{dir}}$ closes finite-dimensional core contractions $2Y_0^{\mathrm{dir}} Z_2^{\mathrm{dir}} < 1$ on $96\times 68$ for Euler ($2.18\times 10^{-3}$), Viscous $\tau=0.50$ ($1.33\times 10^{-3}$), and Stokes--Boussinesq ($5.53\times 10^{-2}$), with mathematical scope explicitly distinguished from unconditional infinite-dimensional PDE existence proofs.
+  \item \textbf{3D axisymmetric geometric contrast:} Free-space axisymmetric dynamic rescaling across $\alpha \in [0.10, 0.35]$ yields $2.27\times\text{--}8.02\times$ core broadening and $0/48$ deflated JFNK roots, whereas 3D cylindrical-wall curvature ($\varepsilon \in [0, 0.025]$) lowers the Euler/viscous exponents ($d\alpha_{\mathrm{Eul}}/d\varepsilon|_0 = -0.4327$) while raising the Stokes--Boussinesq limit ($d\alpha_{\mathrm{SB}}/d\varepsilon|_0 = +0.2299$), shifting the ceiling to $\tau = 1$ with linear $O(\varepsilon_0)$ short-time physical 3D--2D core deviation.
+\end{enumerate}
+
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. A companion study devoted specifically to the 1D viscous generalized Constantin--Lax--Majda model is archived separately and cited solely for brief comparative context. All source code, benchmark tests, machine-readable JSON/NPZ datasets, figure scripts, and Lean 4 verification files are publicly available at \url{https://github.com/muh-mirac-ozer/boussinesq-hypodissipative-singularities}.
+
+I declare no competing financial or personal interests. Thank you for considering this submission.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}
