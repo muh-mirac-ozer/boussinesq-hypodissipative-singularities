@@ -1,5 +1,0 @@
-Row-scaled polar Balakrishnan fractional Laplacian matches Hankel to 10⁻¹¹.
-2D Boussinesq momentum branch folds at α = 0.172145 to a Stokes limit.
-Bistable saddle dynamics separate lower-branch attraction from τ → 1.
-Adaptive-Lᵣ graded thermal runs show subcritical descent with no rebound.
-Weighted L²_w two-inverse bounds close on 96×68; 3D walls lift Stokes limit.
